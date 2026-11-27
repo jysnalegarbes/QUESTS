@@ -1,145 +1,18 @@
 /*
-  Alchemist homepage — motion and behaviour.
-  Lenis smooth scroll + GSAP ScrollTrigger + SplitText. The hero carousel
-  uses the WebGL transition from hero-gl.js when it can, a crossfade if not.
-
-  ?shot  screenshot mode: no smooth scroll, no reveals, no autoplay.
+  Alchemist homepage — the parts only the homepage has.
+  Shared behaviour (smooth scroll, header, cart, toast, titles and fades)
+  lives in site.js. The hero carousel uses the WebGL transition from
+  hero-gl.js when it can, a crossfade if not.
 */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  var ready = function () { root.classList.add('is-ready'); };
-  var $ = function (s, el) { return (el || document).querySelector(s); };
-  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-
-  var params = new URLSearchParams(location.search);
-  var shot = params.has('shot');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasGsap = !!(window.gsap && window.ScrollTrigger && window.SplitText);
-  var animate = hasGsap && !reduce && !shot;
-  var lenis = null;
-
-  if (shot) {
-    root.classList.add('is-shot');
-    $$('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
-  }
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger, SplitText);
-
-  /* ---------- Toast ---------- */
-
-  var toastEl = $('[data-toast-el]');
-  var toastTimer;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3000);
-  }
-
-  /* ---------- Smooth scroll and anchors ---------- */
-
-  function mountScroll() {
-    if (animate && window.Lenis) {
-      lenis = new Lenis({ autoRaf: false, duration: 1.15 });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-      gsap.ticker.lagSmoothing(0);
-    }
-    $$('[data-scroll]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var hash = a.getAttribute('href');
-        if (!hash || hash.charAt(0) !== '#') return;
-        e.preventDefault();
-        setMenu(false);
-        // Keep the header in view during and after the jump (the offset
-        // below the header is the html scroll-padding-top)
-        header.classList.remove('is-hidden');
-        holdHeader = Date.now() + 1800;
-        var target = hash === '#top' ? 0 : $(hash);
-        if (target === null) return;
-        if (lenis) lenis.scrollTo(target, { duration: 1.4 });
-        else if (target === 0) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-        else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-  }
-
-  /* ---------- Header: hide on the way down, menu ---------- */
-
-  var header = $('[data-header]');
-  var menu = $('[data-menu]');
-  var burger = $('[data-burger]');
-  var menuOpen = false;
-  var holdHeader = 0;
-
-  function setMenu(open) {
-    if (open === menuOpen) return;
-    menuOpen = open;
-    menu.hidden = !open;
-    burger.setAttribute('aria-expanded', String(open));
-    if (open) {
-      header.classList.remove('is-hidden');
-      if (animate) gsap.fromTo($$('li', menu), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.04, ease: 'expo.out' });
-    }
-  }
-
-  function mountHeader() {
-    burger.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setMenu(!menuOpen);
-    });
-    document.addEventListener('click', function (e) {
-      if (menuOpen && !menu.contains(e.target)) setMenu(false);
-    });
-    addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menuOpen) {
-        setMenu(false);
-        burger.focus();
-      }
-    });
-
-    var lastY = window.scrollY;
-    addEventListener('scroll', function () {
-      var y = window.scrollY;
-      if (!menuOpen && !shot && Date.now() > holdHeader) header.classList.toggle('is-hidden', y > lastY && y > 400);
-      lastY = y;
-    }, { passive: true });
-
-    $('[data-search]').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var q = $('#q').value.trim();
-      toast(q ? 'Search isn\'t part of this homepage demo (you looked for "' + q + '").' : 'Type a product name to search.');
-    });
-  }
-
-  /* ---------- Announcement bar ---------- */
-
-  function mountAnnounce() {
-    var items = $$('[data-announce]');
-    var i = 0;
-    var timer;
-    function go(n, dir) {
-      var prev = items[i];
-      i = (n + items.length) % items.length;
-      var next = items[i];
-      if (!animate) {
-        prev.classList.remove('is-active');
-        next.classList.add('is-active');
-        return;
-      }
-      gsap.to(prev, { yPercent: -60 * dir, opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: function () { prev.classList.remove('is-active'); } });
-      next.classList.add('is-active');
-      gsap.fromTo(next, { yPercent: 60 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, delay: 0.25, ease: 'expo.out' });
-    }
-    function restart() {
-      clearInterval(timer);
-      if (animate) timer = setInterval(function () { go(i + 1, 1); }, 4500);
-    }
-    $('[data-announce-next]').addEventListener('click', function () { go(i + 1, 1); restart(); });
-    $('[data-announce-prev]').addEventListener('click', function () { go(i - 1, -1); restart(); });
-    restart();
-  }
+  var Site = window.Site;
+  var $ = Site.$;
+  var $$ = Site.$$;
+  var animate = Site.animate;
+  var hasGsap = Site.hasGsap;
+  var reduce = Site.reduce;
 
   /* ---------- Hero carousel ---------- */
 
@@ -230,47 +103,21 @@
 
     setState(0);
     restart();
-    return gl;
   }
 
-  /* ---------- Shopping interactions (demo) ---------- */
+  /* ---------- Promo code ---------- */
 
-  function mountShop() {
-    var countEl = $('[data-cart-count]');
-    var cart = $('[data-cart]');
-    var count = parseInt(countEl.textContent, 10) || 0;
-
-    $$('[data-add]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        count += 1;
-        countEl.textContent = count;
-        cart.setAttribute('aria-label', 'Bag, ' + count + ' items');
-        var name = b.closest('[data-card]').querySelector('h4').textContent;
-        toast(name + ' added to your bag (demo).');
-        b.classList.add('is-added');
-        b.textContent = 'Added ✓';
-        setTimeout(function () { b.classList.remove('is-added'); b.textContent = 'Add to bag'; }, 1600);
-        if (animate) {
-          gsap.fromTo(countEl, { scale: 1.6 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
-          gsap.fromTo(cart, { rotate: -12 }, { rotate: 0, duration: 0.7, ease: 'elastic.out(1, 0.35)' });
-        }
-      });
-    });
-
+  function mountPromo() {
     var code = $('[data-copy]');
     code.addEventListener('click', function () {
       var text = code.dataset.copy;
       var done = function () {
         code.classList.add('is-copied');
-        toast('Promo code ' + text + ' copied.');
+        Site.toast('Promo code ' + text + ' copied.');
         setTimeout(function () { code.classList.remove('is-copied'); }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, done);
       else done();
-    });
-
-    $$('[data-toast]').forEach(function (b) {
-      b.addEventListener('click', function () { toast(b.dataset.toast); });
     });
   }
 
@@ -316,7 +163,7 @@
     var setSkew = gsap.quickSetter(track, 'skewX', 'deg');
     gsap.ticker.add(function (t, dt) {
       dt = Math.min(Math.max(dt, 0), 64);
-      var v = lenis ? lenis.velocity : 0;
+      var v = Site.lenis ? Site.lenis.velocity : 0;
       boost += (Math.min(Math.abs(v), 40) - boost) * 0.1;
       x -= (0.9 + boost * 0.35) * (dt / 16.67);
       if (x <= -half) x += half;
@@ -398,7 +245,7 @@
     render();
   }
 
-  /* ---------- Reveals ---------- */
+  /* ---------- Reveals (titles and fades come from site.js) ---------- */
 
   function intro() {
     var title = SplitText.create('.hero__title', { type: 'lines,chars', mask: 'lines', linesClass: 'split-line' });
@@ -412,25 +259,10 @@
   }
 
   function reveals() {
-    var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 85%', once: true }; };
-
-    // Display titles: letters snap up with a slight slant
-    $$('[data-split]').forEach(function (el) {
-      if (el.closest('.hero')) return;
-      var s = SplitText.create(el, { type: 'lines,chars', mask: 'lines', linesClass: 'split-line' });
-      gsap.from(s.chars, {
-        yPercent: 120, rotate: 6, duration: 1, stagger: 0.025, ease: 'expo.out',
-        scrollTrigger: once(el),
-        onComplete: function () { s.revert(); },
-      });
-    });
-
-    $$('[data-fade]').forEach(function (el) {
-      gsap.from(el, { opacity: 0, y: 28, duration: 1, ease: 'expo.out', scrollTrigger: once(el) });
-    });
+    var once = Site.once;
 
     // Groups that arrive one after another
-    ['.perks', '.promo-cards', '.chips', '.accordion', '.partners__row', '.footer__cols'].forEach(function (sel) {
+    ['.perks', '.promo-cards', '.chips', '.accordion', '.partners__row'].forEach(function (sel) {
       var parent = $(sel);
       gsap.from($$('[data-stagger]', parent), {
         opacity: 0, y: 40, duration: 1, stagger: 0.08, ease: 'expo.out',
@@ -469,13 +301,8 @@
     });
   }
 
-  /* ---------- Start ---------- */
-
-  function init() {
-    mountScroll();
-    mountHeader();
-    mountAnnounce();
-    mountShop();
+  Site.ready(function () {
+    mountPromo();
     mountAccordion();
     mountTicker();
     mountBlog();
@@ -484,15 +311,9 @@
       intro();
       reveals();
     }
-    ready();
-    if (shot && params.get('shot')) {
-      var el = document.getElementById(params.get('shot'));
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - header.offsetHeight);
+    if (Site.shot && Site.params.get('shot')) {
+      var el = document.getElementById(Site.params.get('shot'));
+      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('[data-header]').offsetHeight);
     }
-  }
-
-  Promise.race([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise(function (r) { setTimeout(r, 1500); }),
-  ]).then(init);
+  });
 })();

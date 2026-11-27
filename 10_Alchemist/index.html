@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@100;300;400;500;600;700;900&family=Oswald:wght@500&family=Saira:ital,wght@1,900&display=swap">
   <link rel="stylesheet" href="./vendor/lenis.css">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/store.css">
   <link rel="preload" as="image" href="./assets/img/hero-1.webp">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
@@ -19,36 +20,76 @@
   </script>
 </head>
 
-<body>
+<body data-home>
+  <!-- @header -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Header: top bar + announcements -->
+  <!-- Header: top bar, Sportswear mega menu, announcements -->
   <header class="header" data-header>
     <div class="topbar">
-      <a class="topbar__logo" href="#top" data-scroll aria-label="Alchemist, home">
+      <a class="topbar__logo" href="index.html" aria-label="Alchemist, home">
         <img src="./assets/img/logo.webp" alt="" width="300" height="49">
       </a>
       <nav class="topbar__nav" aria-label="Shop">
         <ul>
-          <li><a href="#sportswear" data-scroll>Sportswear</a></li>
-          <li><a href="#supplements" data-scroll>Supplements</a></li>
-          <li><a href="#accessories" data-scroll>Accessories</a></li>
-          <li><a href="#bundles" data-scroll>Bundles</a></li>
+          <li><a href="shop.html?cat=sportswear" data-nav="sportswear" data-mega-trigger aria-expanded="false" aria-controls="mega">Sportswear</a></li>
+          <li><a href="shop.html?cat=supplements" data-nav="supplements">Supplements</a></li>
+          <li><a href="shop.html?cat=accessories" data-nav="accessories">Accessories</a></li>
+          <li><a href="shop.html?cat=bundles" data-nav="bundles">Bundles</a></li>
         </ul>
       </nav>
       <div class="topbar__tools">
-        <form class="search" role="search" data-search>
+        <form class="search" role="search" action="shop.html" data-search>
           <label class="visually-hidden" for="q">Search products</label>
-          <input id="q" type="search" placeholder="Search" autocomplete="off">
+          <input id="q" name="q" type="search" placeholder="Search" autocomplete="off">
           <button type="submit" aria-label="Search"><img src="./assets/svg/icon-search.svg" alt="" width="24" height="24"></button>
         </form>
-        <button class="tool tool--cart" type="button" aria-label="Bag, 2 items" data-cart data-toast="Checkout isn't part of this homepage demo.">
+        <button class="tool tool--cart" type="button" aria-label="Bag" data-cart>
           <img src="./assets/svg/icon-cart.svg" alt="" width="24" height="24">
-          <span class="cart-count" data-cart-count>2</span>
+          <span class="cart-count" data-cart-count hidden>0</span>
         </button>
-        <button class="tool" type="button" aria-label="Account" data-toast="Accounts aren't part of this homepage demo."><img src="./assets/svg/icon-user.svg" alt="" width="24" height="24"></button>
-        <button class="tool" type="button" aria-label="Wishlist" data-toast="The wishlist isn't part of this homepage demo."><img src="./assets/svg/icon-heart.svg" alt="" width="24" height="24"></button>
-        <button class="tool tool--menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-burger><img src="./assets/svg/icon-menu.svg" alt="" width="24" height="24"></button>
+        <button class="tool" type="button" aria-label="Account" data-toast="Accounts aren't part of this demo.">
+          <img src="./assets/svg/icon-user.svg" alt="" width="24" height="24">
+        </button>
+        <button class="tool" type="button" aria-label="Wishlist" data-toast="The wishlist isn't part of this demo.">
+          <img src="./assets/svg/icon-heart.svg" alt="" width="24" height="24">
+        </button>
+        <button class="tool tool--menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-burger>
+          <img src="./assets/svg/icon-menu.svg" alt="" width="24" height="24">
+        </button>
+      </div>
+    </div>
+    <div class="mega" id="mega" data-mega hidden>
+      <div class="mega__col">
+        <h3>Women</h3>
+        <ul>
+          <li><a href="shop.html?cat=sportswear&amp;tag=new">New Arrivals</a></li>
+          <li><a href="shop.html?cat=bundles">Bundles</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;tag=best">Best Sellers</a></li>
+          <li><a href="shop.html?cat=sportswear">All Products</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=leggings">Leggings</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=sports-bras">Sports Bras</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=joggers">Joggers</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=tshirt">T-Shirts</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=tank-tops">Tank Tops</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=shorts">Shorts</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=hoodies">Hoodies &amp; Jackets</a></li>
+        </ul>
+      </div>
+      <div class="mega__col">
+        <h3>Men</h3>
+        <ul>
+          <li><a href="shop.html?cat=sportswear&amp;tag=new">New Arrivals</a></li>
+          <li><a href="shop.html?cat=bundles">Bundles</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;tag=best">Best Sellers</a></li>
+          <li><a href="shop.html?cat=sportswear">All Products</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=tshirt">T-Shirts</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=shorts">Shorts</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=joggers">Joggers</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=hoodies">Hoodies &amp; Jackets</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=stringers">Stringer &amp; Tanks</a></li>
+          <li><a href="shop.html?cat=sportswear&amp;type=leggings">Leggings/Tights</a></li>
+        </ul>
       </div>
     </div>
     <div class="announce" aria-roledescription="carousel" aria-label="Announcements">
@@ -62,15 +103,19 @@
     </div>
     <nav class="menu" id="menu" aria-label="Menu" data-menu hidden>
       <ul>
-        <li><a href="#sportswear" data-scroll>Sportswear</a></li>
-        <li><a href="#supplements" data-scroll>Supplements</a></li>
-        <li><a href="#accessories" data-scroll>Accessories</a></li>
-        <li><a href="#bundles" data-scroll>Bundles</a></li>
-        <li><a href="#about" data-scroll>About us</a></li>
-        <li><a href="#blog" data-scroll>Our blog</a></li>
+        <li><a href="shop.html">Shop all</a></li>
+        <li><a href="shop.html?cat=sportswear">Sportswear</a></li>
+        <li><a href="shop.html?cat=supplements">Supplements</a></li>
+        <li><a href="shop.html?cat=accessories">Accessories</a></li>
+        <li><a href="shop.html?cat=bundles">Bundles</a></li>
+        <li><a href="cart.html">Your bag</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#blog">Our blog</a></li>
+        <li><a href="contact.html">Contact us</a></li>
       </ul>
     </nav>
   </header>
+  <!-- /@header -->
 
   <main id="main">
     <!-- Hero carousel (WebGL slide transition, image fallback) -->
@@ -86,7 +131,7 @@
       </div>
       <div class="hero__shade" data-hero-shade></div>
       <div class="hero__copy" data-hero-copy>
-        <h1 class="hero__title display" data-split>For the dreamers <br>and the doers</h1>
+        <h1 class="hero__title display" data-split-now>For the dreamers <br>and the doers</h1>
         <p class="hero__sub">Shatter Your Limits with Alchemist</p>
         <a class="btn btn--white hero__btn" href="#supplements" data-scroll>Shop now</a>
       </div>
@@ -100,19 +145,19 @@
       <ul class="perks">
         <li class="perk" data-stagger>
           <img src="./assets/svg/perk-1.svg" alt="" width="63" height="57">
-          <p><strong>Delivery in 3 days</strong><button type="button" data-toast="Delivery details aren't part of this homepage demo.">More details</button></p>
+          <p><strong>Delivery in 3 days</strong><button type="button" data-toast="Delivery details aren't part of this demo.">More details</button></p>
         </li>
         <li class="perk" data-stagger>
           <img src="./assets/svg/perk-2.svg" alt="" width="69" height="71">
-          <p><strong>15 days return</strong><button type="button" data-toast="The returns page isn't part of this homepage demo.">View more</button></p>
+          <p><strong>15 days return</strong><button type="button" data-toast="The returns page isn't part of this demo.">View more</button></p>
         </li>
         <li class="perk" data-stagger>
           <img src="./assets/svg/perk-3.svg" alt="" width="59" height="63">
-          <p><strong>Delivery in 3 days</strong><button type="button" data-toast="Delivery details aren't part of this homepage demo.">Learn more</button></p>
+          <p><strong>Delivery in 3 days</strong><button type="button" data-toast="Delivery details aren't part of this demo.">Learn more</button></p>
         </li>
         <li class="perk" data-stagger>
           <img src="./assets/svg/perk-4.svg" alt="" width="60" height="55">
-          <p><strong>100% payment secure</strong><button type="button" data-toast="Payment details aren't part of this homepage demo.">More info</button></p>
+          <p><strong>100% payment secure</strong><button type="button" data-toast="Payment details aren't part of this demo.">More info</button></p>
         </li>
       </ul>
 
@@ -150,7 +195,7 @@
       <div class="about__top">
         <div class="about__copy">
           <p class="about__text" data-fade>At Alchemist, we believe that fitness is more than just a lifestyle—it’s a commitment to becoming the best version of yourself. That’s why we provide high-quality, science-backed supplements designed to fuel your strength, endurance, and recovery.</p>
-          <button class="btn btn--white btn--wide" type="button" data-fade data-toast="The About page isn't part of this homepage demo.">Learn more about us <img src="./assets/svg/chevrons-down.svg" alt="" width="24" height="24"></button>
+          <button class="btn btn--white btn--wide" type="button" data-fade data-toast="The About page isn't part of this demo.">Learn more about us <img src="./assets/svg/chevrons-down.svg" alt="" width="24" height="24"></button>
         </div>
         <div class="accordion" data-accordion>
           <div class="acc" data-stagger>
@@ -173,7 +218,7 @@
       </div>
       <div class="video" data-reveal-img>
         <img src="./assets/img/video-frame.webp" alt="" width="1078" height="560" loading="lazy">
-        <button class="video__play" type="button" aria-label="Play the Alchemist brand video" data-toast="The brand video isn't included in this homepage demo.">
+        <button class="video__play" type="button" aria-label="Play the Alchemist brand video" data-toast="The brand video isn't included in this demo.">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
@@ -184,22 +229,22 @@
       <h2 class="section-title display" id="popular-title" data-split>Popular Products</h2>
 
       <div class="shelf" id="supplements">
-        <div class="shelf__head"><h3>Supplements</h3><button class="view-all" type="button" data-toast="Category pages aren't part of this homepage demo.">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></button></div>
+        <div class="shelf__head"><h3>Supplements</h3><a class="view-all" href="shop.html?cat=supplements">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card><div class="card__media"><img src="./assets/img/sup-1.webp" alt="A1 Creatine Monohydrate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></div><h4>A1 Creatine Monohydrate</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media"><img src="./assets/img/sup-2.webp" alt="A1 Benchmark Whey Protein Blend box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></div><h4>A1 Benchmark Whey</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media"><img src="./assets/img/sup-3.webp" alt="A1 Mass Gainer box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></div><h4>A1 Mass Gainer</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media"><img src="./assets/img/sup-4.webp" alt="A1 Whey Isolate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></div><h4>A1 Whey Isolate</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
+          <li class="card" data-card data-id="a1-creatine"><a class="card__media" href="product.html?id=a1-creatine" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-1.webp" alt="A1 Creatine Monohydrate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-creatine">A1 Creatine Monohydrate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="a1-benchmark"><a class="card__media" href="product.html?id=a1-benchmark" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-2.webp" alt="A1 Benchmark Whey Protein Blend box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-benchmark">A1 Benchmark Whey</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="a1-mass"><a class="card__media" href="product.html?id=a1-mass" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-3.webp" alt="A1 Mass Gainer box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-mass">A1 Mass Gainer</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="a1-isolate"><a class="card__media" href="product.html?id=a1-isolate" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-4.webp" alt="A1 Whey Isolate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-isolate">A1 Whey Isolate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
 
       <div class="shelf" id="sportswear">
-        <div class="shelf__head"><h3>Sportswear</h3><button class="view-all" type="button" data-toast="Category pages aren't part of this homepage demo.">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></button></div>
+        <div class="shelf__head"><h3>Sportswear</h3><a class="view-all" href="shop.html?cat=sportswear">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card><div class="card__media card__media--shirt"><img src="./assets/img/shirt-red.webp" alt="Alchemist Brave Always tee in red, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></div><h4>Alchemist T-Shirt Brave Always</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price"><s>₱ 320.00</s> ₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--shirt"><img src="./assets/img/shirt-green.webp" alt="Alchemist Brave Always tee in green, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></div><h4>Alchemist T-Shirt Brave Always</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--shorts"><img src="./assets/img/shorts-1.webp" alt="Alchemist Dri Fit shorts in tan" width="550" height="432" loading="lazy"><span class="pill">Sportswear</span></div><h4>Alchemist Dri Fit Short</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--shorts"><img src="./assets/img/shorts-2.webp" alt="Alchemist Dri Fit shorts in blush pink" width="548" height="432" loading="lazy"><span class="pill">Sportswear</span></div><h4>Alchemist Dri Fit Short</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
+          <li class="card" data-card data-id="brave-red"><a class="card__media card__media--shirt" href="product.html?id=brave-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-red.webp" alt="Alchemist Brave Always tee in red, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-red">Alchemist T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price"><s>₱ 400.00</s> ₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="brave-green"><a class="card__media card__media--shirt" href="product.html?id=brave-green" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-green.webp" alt="Alchemist Brave Always tee in green, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-green">Alchemist T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shorts-tan"><a class="card__media card__media--shorts" href="product.html?id=shorts-tan" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-1.webp" alt="Alchemist Dri Fit shorts in tan" width="550" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-tan">Alchemist Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shorts-blush"><a class="card__media card__media--shorts" href="product.html?id=shorts-blush" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-2.webp" alt="Alchemist Dri Fit shorts in blush pink" width="548" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-blush">Alchemist Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
     </section>
@@ -215,12 +260,12 @@
     <!-- Accessories -->
     <section class="products products--plain" aria-label="Accessories">
       <div class="shelf" id="accessories">
-        <div class="shelf__head"><h3>Accessories</h3><button class="view-all" type="button" data-toast="Category pages aren't part of this homepage demo.">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></button></div>
+        <div class="shelf__head"><h3>Accessories</h3><a class="view-all" href="shop.html?cat=accessories">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card><div class="card__media card__media--hat"><img src="./assets/img/acc-1.webp" alt="Alchemist trucker hat in charcoal" width="708" height="430" loading="lazy"><span class="pill">Accessory</span></div><h4>Alchemist Trucker Hat</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--tall"><img src="./assets/img/acc-2.webp" alt="A1 Protein shaker with a gold lid" width="306" height="738" loading="lazy"><span class="pill">Accessory</span></div><h4>A1 Protein Shaker, Gold</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--tall"><img src="./assets/img/acc-3.webp" alt="A1 Protein shaker with a red lid" width="300" height="736" loading="lazy"><span class="pill">Accessory</span></div><h4>A1 Protein Shaker, Red</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
-          <li class="card" data-card><div class="card__media card__media--tall"><img src="./assets/img/acc-4.webp" alt="Black Alchemist shaker with a pink lid" width="276" height="700" loading="lazy"><span class="pill">Accessory</span></div><h4>Alchemist Shaker</h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-toast="Checkout isn't part of this homepage demo.">Buy now</button></div></li>
+          <li class="card" data-card data-id="trucker-hat"><a class="card__media card__media--hat" href="product.html?id=trucker-hat" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-1.webp" alt="Alchemist trucker hat in charcoal" width="708" height="430" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=trucker-hat">Alchemist Trucker Hat</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shaker-gold"><a class="card__media card__media--tall" href="product.html?id=shaker-gold" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-2.webp" alt="A1 Protein shaker with a gold lid" width="306" height="738" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-gold">A1 Protein Shaker, Gold</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shaker-red"><a class="card__media card__media--tall" href="product.html?id=shaker-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-3.webp" alt="A1 Protein shaker with a red lid" width="300" height="736" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-red">A1 Protein Shaker, Red</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="alchemist-shaker"><a class="card__media card__media--tall" href="product.html?id=alchemist-shaker" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-4.webp" alt="Black Alchemist shaker with a pink lid" width="276" height="700" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=alchemist-shaker">Alchemist Shaker</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
     </section>
@@ -228,7 +273,7 @@
     <!-- Bundles -->
     <section class="bundles" id="bundles" aria-labelledby="bundles-title">
       <h2 class="section-title display" id="bundles-title" data-split>Bundles</h2>
-      <div class="shelf__head bundles__head"><h3>Special offers</h3><button class="view-all" type="button" data-toast="Category pages aren't part of this homepage demo.">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></button></div>
+      <div class="shelf__head bundles__head"><h3>Special offers</h3><a class="view-all" href="shop.html?cat=bundles">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
       <ul class="bundles__grid">
         <li data-bundle><img src="./assets/img/bundle-1.webp" alt="Protein whey bundle with a free Alchemist shaker" width="960" height="960" loading="lazy"></li>
         <li data-bundle><img src="./assets/img/bundle-2.webp" alt="Bundle deals: whey, creatine and pre-workout" width="960" height="960" loading="lazy"></li>
@@ -269,7 +314,7 @@
       <div class="blog__intro">
         <p class="blog__eyebrow">Latest Blogs</p>
         <h2 class="blog__title display" id="blog-title" data-split>Stay Fit,<br>Stay Informed</h2>
-        <button class="btn btn--black" type="button" data-toast="The blog isn't part of this homepage demo.">Read more</button>
+        <button class="btn btn--black" type="button" data-toast="The blog isn't part of this demo.">Read more</button>
       </div>
       <div class="blog__viewport" data-blog>
         <ul class="blog__track" data-blog-track>
@@ -283,14 +328,15 @@
     </section>
   </main>
 
+  <!-- @footer -->
   <!-- Footer -->
   <footer class="footer">
     <span class="footer__pattern" aria-hidden="true"></span>
     <img class="footer__logo" src="./assets/img/footer-logo.webp" alt="Alchemist" width="546" height="87" loading="lazy">
-    <div class="footer__cols">
+    <div class="footer__cols" data-stagger-group>
       <div class="footer__col" data-stagger>
         <h2>Partnerships</h2>
-        <button class="btn btn--white btn--block" type="button" data-toast="Partnership enquiries aren't part of this homepage demo.">Partner with us</button>
+        <a class="btn btn--white btn--block" href="contact.html">Partner with us</a>
       </div>
       <div class="footer__col" data-stagger>
         <h2>Follow us</h2>
@@ -304,48 +350,51 @@
       <div class="footer__col" data-stagger>
         <h2>Shop now</h2>
         <ul class="footer__links">
-          <li><a href="#sportswear" data-scroll>Sportswear</a></li>
-          <li><a href="#supplements" data-scroll>Supplements</a></li>
-          <li><a href="#accessories" data-scroll>Accessories</a></li>
-          <li><a href="#bundles" data-scroll>Bundles</a></li>
+          <li><a href="shop.html?cat=sportswear">Sportswear</a></li>
+          <li><a href="shop.html?cat=supplements">Supplements</a></li>
+          <li><a href="shop.html?cat=accessories">Accessories</a></li>
+          <li><a href="shop.html?cat=bundles">Bundles</a></li>
         </ul>
       </div>
       <div class="footer__col" data-stagger>
         <h2>Community</h2>
         <ul class="footer__links">
-          <li><a href="#about" data-scroll>About us</a></li>
-          <li><a href="#blog" data-scroll>Our blog</a></li>
-          <li><button type="button" data-toast="Contact details aren't part of this homepage demo.">Contact us</button></li>
+          <li><a href="index.html#about">About us</a></li>
+          <li><a href="index.html#blog">Our blog</a></li>
+          <li><a href="contact.html">Contact us</a></li>
         </ul>
       </div>
       <div class="footer__col" data-stagger>
         <h2>Customer support</h2>
         <ul class="footer__links">
-          <li><button type="button" data-toast="Support pages aren't part of this homepage demo.">FAQ</button></li>
-          <li><button type="button" data-toast="Support pages aren't part of this homepage demo.">Delivery information</button></li>
-          <li><button type="button" data-toast="Support pages aren't part of this homepage demo.">Returns policy</button></li>
-          <li><button type="button" data-toast="Support pages aren't part of this homepage demo.">Orders</button></li>
+          <li><button type="button" data-toast="Support pages aren't part of this demo.">FAQ</button></li>
+          <li><button type="button" data-toast="Support pages aren't part of this demo.">Delivery information</button></li>
+          <li><button type="button" data-toast="Support pages aren't part of this demo.">Returns policy</button></li>
+          <li><a href="cart.html">Orders</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
       <ul class="footer__legal">
-        <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Privacy Policy</button></li>
-        <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Terms of Use</button></li>
-        <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Sales and Refunds</button></li>
-        <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Legal</button></li>
+        <li><button type="button" data-toast="Legal pages aren't part of this demo.">Privacy Policy</button></li>
+        <li><button type="button" data-toast="Legal pages aren't part of this demo.">Terms of Use</button></li>
+        <li><button type="button" data-toast="Legal pages aren't part of this demo.">Sales and Refunds</button></li>
+        <li><button type="button" data-toast="Legal pages aren't part of this demo.">Legal</button></li>
       </ul>
       <p>© 2025 All Rights Reserved</p>
     </div>
-    <p class="footer__demo">Homepage design proposal by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. This is not the official Alchemist store: nothing can be bought here.</p>
+    <p class="footer__demo">Store design by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. This is not the official Alchemist store: nothing can be bought here, and the bag is saved only in your browser.</p>
   </footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast-el></div>
+  <!-- /@footer -->
 
   <script src="./vendor/gsap.min.js" defer></script>
   <script src="./vendor/ScrollTrigger.min.js" defer></script>
   <script src="./vendor/SplitText.min.js" defer></script>
   <script src="./vendor/lenis.min.js" defer></script>
+  <script src="./js/catalog.js" defer></script>
+  <script src="./js/site.js" defer></script>
   <script src="./js/hero-gl.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>
