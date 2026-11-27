@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Westhills Group LLC — Homepage design demo</title>
-  <meta name="description" content="Homepage design for Westhills Group LLC, built as a live demo by Jayson Alegarbes. Not the company's official website.">
+  <title>Westhills Group LLC — Website design demo</title>
+  <meta name="description" content="Website design for Westhills Group LLC, built as a live demo by Jayson Alegarbes. Not the company's official website.">
   <!-- A portfolio demo, not the company's site: keep it out of search results -->
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Merriweather:wght@400;700;900&display=swap">
   <link rel="stylesheet" href="./vendor/lenis.css">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/pages.css">
   <link rel="preload" as="image" href="./assets/img/hero.webp">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
@@ -20,25 +21,26 @@
   </script>
 </head>
 
-<body>
+<body data-page="home">
+  <!-- @header -->
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- Navigation -->
   <header class="nav" data-nav>
     <div class="nav__inner container">
-      <a class="nav__logo" href="#home" data-scroll aria-label="Westhills Group LLC, home">
+      <a class="nav__logo" href="index.html" aria-label="Westhills Group LLC, home">
         <img src="./assets/svg/logo.svg" alt="" width="149" height="100">
       </a>
       <nav class="nav__menu" aria-label="Primary">
         <ul>
-          <li><a href="#home" data-scroll data-nav-link="home">Home</a></li>
-          <li><a href="#about" data-scroll data-nav-link="about">About Us</a></li>
-          <li><a href="#services" data-scroll data-nav-link="services">Services</a></li>
-          <li><a href="#blogs" data-scroll data-nav-link="blogs">Blogs</a></li>
-          <li><a href="#contact" data-scroll data-nav-link="contact">Contact Us</a></li>
+          <li><a href="index.html" data-nav-link="home">Home</a></li>
+          <li><a href="about.html" data-nav-link="about">About Us</a></li>
+          <li><a href="services.html" data-nav-link="services">Services</a></li>
+          <li><a href="blogs.html" data-nav-link="blogs">Blogs</a></li>
+          <li><a href="contact.html" data-nav-link="contact">Contact Us</a></li>
         </ul>
       </nav>
-      <a class="btn btn--green nav__cta" href="#contact" data-scroll>Start your free consultation</a>
+      <a class="btn btn--green nav__cta" href="contact.html">Start your free consultation</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span class="visually-hidden" data-burger-label>Open menu</span>
         <span class="burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -46,19 +48,20 @@
     </div>
     <div class="mobile-menu" id="mobile-menu" data-menu hidden>
       <ul>
-        <li><a href="#home" data-scroll>Home</a></li>
-        <li><a href="#about" data-scroll>About Us</a></li>
-        <li><a href="#services" data-scroll>Services</a></li>
-        <li><a href="#blogs" data-scroll>Blogs</a></li>
-        <li><a href="#contact" data-scroll>Contact Us</a></li>
+        <li><a href="index.html" data-nav-link="home">Home</a></li>
+        <li><a href="about.html" data-nav-link="about">About Us</a></li>
+        <li><a href="services.html" data-nav-link="services">Services</a></li>
+        <li><a href="blogs.html" data-nav-link="blogs">Blogs</a></li>
+        <li><a href="contact.html" data-nav-link="contact">Contact Us</a></li>
       </ul>
-      <a class="btn btn--green" href="#contact" data-scroll>Start your free consultation</a>
+      <a class="btn btn--green" href="contact.html">Start your free consultation</a>
     </div>
   </header>
+  <!-- /@header -->
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title" data-intro>
       <div class="lines lines--hero" aria-hidden="true">
         <img class="lines__img" src="./assets/img/hero-bg.webp" alt="" width="1839" height="1004">
         <canvas class="lines__gl" data-lines-gl="./assets/img/hero-bg.webp"></canvas>
@@ -104,28 +107,28 @@
           <div class="services__list">
             <ul>
               <li class="service-row" data-service="0">
-                <a href="#contact" data-scroll>
+                <a href="service-finance.html">
                   <span class="service-row__name">Finance &amp; Accounting</span>
                   <span class="arrow-btn" aria-hidden="true"><img src="./assets/svg/arrow-button.svg" alt="" width="50" height="50"></span>
                 </a>
                 <span class="service-row__line" aria-hidden="true"></span>
               </li>
               <li class="service-row" data-service="1">
-                <a href="#contact" data-scroll>
+                <a href="service-strategy.html">
                   <span class="service-row__name">Corporate Strategy</span>
                   <span class="arrow-btn" aria-hidden="true"><img src="./assets/svg/arrow-button.svg" alt="" width="50" height="50"></span>
                 </a>
                 <span class="service-row__line" aria-hidden="true"></span>
               </li>
               <li class="service-row" data-service="2">
-                <a href="#contact" data-scroll>
+                <a href="service-hr.html">
                   <span class="service-row__name">Human Resources</span>
                   <span class="arrow-btn" aria-hidden="true"><img src="./assets/svg/arrow-button.svg" alt="" width="50" height="50"></span>
                 </a>
                 <span class="service-row__line" aria-hidden="true"></span>
               </li>
             </ul>
-            <button class="btn btn--green services__more" type="button" data-service="3" data-toast="This demo is a single homepage. The services page isn't part of it.">Discover more services</button>
+            <a class="btn btn--green services__more" href="services.html" data-service="3">Discover more services</a>
           </div>
         </div>
       </div>
@@ -164,7 +167,7 @@
               </div>
             </li>
           </ul>
-          <button class="btn btn--green" type="button" data-fade data-toast="This demo is a single homepage. The About page isn't part of it.">More about us</button>
+          <a class="btn btn--green" href="about.html" data-fade>More about us</a>
         </div>
         <div class="why__visual">
           <div class="why__rect" data-parallax="60"></div>
@@ -191,7 +194,7 @@
             <div class="blog-feature__body">
               <p class="blog-meta"><span class="tag">Financial Compliance &amp; Regulation</span><time datetime="2025-03-28">28 March 2025</time></p>
               <h3>The Key to Financial Compliance: Avoiding Costly Mistakes</h3>
-              <button class="btn btn--green" type="button" data-toast="Articles aren't published in this homepage demo.">Read more</button>
+              <a class="btn btn--green" href="blog-1.html">Read more</a>
             </div>
           </article>
           <div class="blogs__list">
@@ -200,7 +203,7 @@
               <div class="blog-card__body">
                 <p class="blog-meta"><span class="tag">Business Growth Strategies</span><time datetime="2025-03-28">28 March 2025</time></p>
                 <h3>Cost Containment Strategies: Maximizing Profitability Without Cutting Corners</h3>
-                <button class="btn btn--green btn--sm" type="button" data-toast="Articles aren't published in this homepage demo.">Read more</button>
+                <a class="btn btn--green btn--sm" href="blog-2.html">Read more</a>
               </div>
             </article>
             <article class="blog-card" data-blog>
@@ -208,7 +211,7 @@
               <div class="blog-card__body">
                 <p class="blog-meta"><span class="tag">Business Growth Strategies</span><time datetime="2025-03-28">28 March 2025</time></p>
                 <h3>Mergers &amp; Acquisitions: A Strategic Approach to Business Expansion</h3>
-                <button class="btn btn--green btn--sm" type="button" data-toast="Articles aren't published in this homepage demo.">Read more</button>
+                <a class="btn btn--green btn--sm" href="blog-3.html">Read more</a>
               </div>
             </article>
             <article class="blog-card" data-blog>
@@ -216,7 +219,7 @@
               <div class="blog-card__body">
                 <p class="blog-meta"><span class="tag">Start-Up Advisory</span><time datetime="2025-03-28">28 March 2025</time></p>
                 <h3>Starting Strong: Financial Foundations for New Businesses</h3>
-                <button class="btn btn--green btn--sm" type="button" data-toast="Articles aren't published in this homepage demo.">Read more</button>
+                <a class="btn btn--green btn--sm" href="blog-4.html">Read more</a>
               </div>
             </article>
           </div>
@@ -224,21 +227,23 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta" aria-labelledby="cta-title">
-      <div class="container cta__inner">
-        <h2 class="cta__title" id="cta-title" data-split>Let's Talk About Your Business Growth</h2>
-        <p class="cta__text" data-fade><span aria-hidden="true">📈</span> Strategic Financial Solutions for Long-Term Success</p>
-        <a class="btn btn--white" href="#contact" data-scroll data-fade>Get a free consultation</a>
-      </div>
-    </section>
   </main>
 
+  <!-- @footer -->
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container cta__inner">
+      <h2 class="cta__title" id="cta-title" data-split>Let's Talk About Your Business Growth</h2>
+      <p class="cta__text" data-fade><span aria-hidden="true">📈</span> Strategic Financial Solutions for Long-Term Success</p>
+      <a class="btn btn--white" href="contact.html" data-fade>Get a free consultation</a>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer class="footer" id="contact">
+  <footer class="footer">
     <div class="container">
-      <div class="footer__grid">
-        <a class="footer__logo" href="#home" data-scroll aria-label="Westhills Group LLC, back to top" data-stagger>
+      <div class="footer__grid" data-stagger-group>
+        <a class="footer__logo" href="index.html" aria-label="Westhills Group LLC, home" data-stagger>
           <img src="./assets/svg/logo.svg" alt="" width="149" height="100">
         </a>
         <div class="footer__col" data-stagger>
@@ -253,18 +258,18 @@
         <div class="footer__col" data-stagger>
           <h2>Company</h2>
           <ul class="link-list">
-            <li><a href="#home" data-scroll>Home</a></li>
-            <li><a href="#about" data-scroll>About Us</a></li>
-            <li><a href="#services" data-scroll>Services</a></li>
-            <li><a href="#blogs" data-scroll>Blogs</a></li>
-            <li><a href="#contact" data-scroll>Contact Us</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div class="footer__col" data-stagger>
           <h2>Legal</h2>
           <ul class="link-list">
-            <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Privacy Policy</button></li>
-            <li><button type="button" data-toast="Legal pages aren't part of this homepage demo.">Terms and Conditions</button></li>
+            <li><button type="button" data-toast="Legal pages aren't part of this demo.">Privacy Policy</button></li>
+            <li><button type="button" data-toast="Legal pages aren't part of this demo.">Terms and Conditions</button></li>
           </ul>
         </div>
         <div class="footer__col" data-stagger>
@@ -291,18 +296,20 @@
       </div>
       <div class="footer__bottom">
         <p>© 2025 Westhills Group LLC. All Rights Reserved.</p>
-        <p class="footer__demo">Homepage design demo by <a href="https://jysnalegarbes.github.io/work/westhills-group/" target="_top">Jayson Alegarbes</a>. Contact details are placeholders; this is not the official site.</p>
+        <p class="footer__demo">Website design demo by <a href="https://jysnalegarbes.github.io/work/westhills-group/" target="_top">Jayson Alegarbes</a>. Contact details are placeholders and no form sends anything; this is not the official site.</p>
       </div>
     </div>
   </footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast-el></div>
+  <!-- /@footer -->
 
   <script src="./vendor/gsap.min.js" defer></script>
   <script src="./vendor/ScrollTrigger.min.js" defer></script>
   <script src="./vendor/SplitText.min.js" defer></script>
   <script src="./vendor/lenis.min.js" defer></script>
   <script src="./js/lines-gl.js" defer></script>
+  <script src="./js/site.js" defer></script>
   <script src="./js/main.js" defer></script>
 </body>
 </html>

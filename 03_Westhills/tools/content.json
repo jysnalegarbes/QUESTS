@@ -1,0 +1,222 @@
+{
+ "services": [
+  {
+   "slug": "finance",
+   "title": "Finance and Accounting",
+   "img": "svc-finance",
+   "alt": "Two colleagues reviewing financial charts on a laptop and paper reports",
+   "items": [
+    "Financial Statements",
+    "International and Multi-State",
+    "Automation of Financial Processes",
+    "Financial Modeling and Forecasting",
+    "Accounting Policies",
+    "Tax & Regulatory Compliance"
+   ],
+   "intro": "At Westhills Group LLC, our Finance and Accounting services are designed to provide clarity, compliance, and control. From day-to-day bookkeeping to strategic forecasting, we support businesses with scalable solutions that align with long-term financial goals.",
+   "deliver": [
+    [
+     "Bookkeeping & General Ledger Maintenance",
+     "Keep your financial records organized and compliant with meticulous, up-to-date bookkeeping practices."
+    ],
+    [
+     "Financial Reporting & Analysis",
+     "Gain meaningful insights through custom reports and financial dashboards that aid in smart decision-making."
+    ],
+    [
+     "Budgeting & Forecasting",
+     "Create dynamic budgets and financial forecasts that evolve with your business and market trends."
+    ],
+    [
+     "Tax Compliance & Planning",
+     "Ensure your business remains compliant while identifying opportunities for savings and efficiency."
+    ],
+    [
+     "Accounts Payable & Receivable Management",
+     "Improve cash flow with structured systems for managing incoming and outgoing transactions."
+    ]
+   ],
+   "steps": [
+    [
+     "Initial Discovery Call",
+     "Understand your business, industry, and current structure"
+    ],
+    [
+     "On-Site or Virtual Audit",
+     "Conduct in-depth analysis using proven methodologies"
+    ],
+    [
+     "Findings Report & Recommendations",
+     "Deliver clear, actionable insights"
+    ],
+    [
+     "Post-Audit Advisory",
+     "Provide follow-through support for implementation"
+    ]
+   ],
+   "why": "Solid financial management is the foundation of every successful business. We bring clarity, compliance, and confidence to your operations so you can focus on growth."
+  },
+  {
+   "slug": "strategy",
+   "title": "Corporate Strategy",
+   "img": "svc-strategy",
+   "alt": "A consultant presenting analytics charts to a team",
+   "items": [
+    "ERP Systems Selection and Implementation Support",
+    "Cash Flow Management",
+    "KPIs and Data Analytics",
+    "Board and Management Reporting",
+    "Cost Optimization",
+    "Mergers & Acquisitions"
+   ],
+   "intro": "Our Corporate Strategy services empower leaders to make bold, informed decisions. Whether you're launching a new initiative, entering a new market, or restructuring operations, we provide strategic roadmaps that minimize risk and maximize results.",
+   "deliver": [
+    [
+     "Strategic Planning",
+     "Define your mission, goals, and roadmap with structured planning sessions and in-depth business diagnostics."
+    ],
+    [
+     "Market Expansion & Positioning",
+     "Identify new growth opportunities, competitive differentiators, and effective market-entry strategies."
+    ],
+    [
+     "Mergers & Acquisitions Advisory",
+     "Navigate complex business transitions with expert guidance, due diligence, and integration planning."
+    ],
+    [
+     "Organizational Structure Optimization",
+     "Align people, processes, and performance metrics for operational efficiency."
+    ],
+    [
+     "Change Management",
+     "Prepare teams and systems for transitions through tailored communication and rollout strategies."
+    ]
+   ],
+   "steps": [
+    [
+     "Initial Discovery Call",
+     "Understand your business, industry, and current structure"
+    ],
+    [
+     "On-Site or Virtual Audit",
+     "Conduct in-depth analysis using proven methodologies"
+    ],
+    [
+     "Findings Report & Recommendations",
+     "Deliver clear, actionable insights"
+    ],
+    [
+     "Post-Audit Advisory",
+     "Provide follow-through support for implementation"
+    ]
+   ],
+   "why": "Every decision made today impacts your position tomorrow. Our strategy experts help you chart a path with clarity, confidence, and purpose."
+  },
+  {
+   "slug": "hr",
+   "title": "Human Resources",
+   "img": "svc-hr",
+   "alt": "A hand selecting a highlighted candidate among people icons",
+   "items": [
+    "Onboarding",
+    "Payroll Selection and Management (PEO vs In-House)",
+    "Benefits Selection and Implementation",
+    "Compliance Management",
+    "HR Policy Development",
+    "Workforce Planning"
+   ],
+   "intro": "Your people are your most valuable asset. Westhills Group LLC offers comprehensive Human Resources services that support everything from recruitment and compliance to employee engagement and performance management.",
+   "deliver": [
+    [
+     "HR Policy Development & Compliance",
+     "Ensure your HR operations meet legal standards while reflecting your company culture and values."
+    ],
+    [
+     "Talent Acquisition & Retention",
+     "Attract the right candidates and foster loyalty through structured hiring and onboarding programs."
+    ],
+    [
+     "Performance Management Systems",
+     "Implement systems that align team performance with company objectives through feedback and goal tracking."
+    ],
+    [
+     "Training & Development",
+     "Equip your teams with leadership training, upskilling workshops, and continuous learning opportunities."
+    ],
+    [
+     "Employee Relations & Conflict Resolution",
+     "Build a healthy, collaborative work environment through proactive communication and resolution practices."
+    ]
+   ],
+   "steps": [
+    [
+     "Initial Discovery Call",
+     "Understand your business, industry, and current structure"
+    ],
+    [
+     "On-Site or Virtual Audit",
+     "Conduct in-depth analysis using proven methodologies"
+    ],
+    [
+     "Findings Report & Recommendations",
+     "Deliver clear, actionable insights"
+    ],
+    [
+     "Post-Audit Advisory",
+     "Provide follow-through support for implementation"
+    ]
+   ],
+   "why": "A strong HR foundation leads to empowered employees, lower turnover, and a workplace culture that drives results."
+  }
+ ],
+ "posts": [
+  {
+   "n": 1,
+   "tag": "Financial Compliance",
+   "title": "The Key to Financial Compliance: Avoiding Costly Mistakes",
+   "img": "post-1",
+   "alt": "A woman reviewing documents late at night with a mug in hand",
+   "full": true
+  },
+  {
+   "n": 2,
+   "tag": "Business Growth Strategies",
+   "title": "Cost Containment Strategies: Maximizing Profitability Without Cutting Corners",
+   "img": "post-2",
+   "alt": "A piggy bank, coins, a calculator and a magnifying glass on financial reports",
+   "summary": "How to bring costs down in ways that protect quality, service and the team you have built."
+  },
+  {
+   "n": 3,
+   "tag": "Business Growth Strategies",
+   "title": "Mergers & Acquisitions: A Strategic Approach to Business Expansion",
+   "img": "post-3",
+   "alt": "A presenter pointing at growth charts while colleagues look on",
+   "summary": "What to weigh before buying or merging with another business, from due diligence to integration."
+  },
+  {
+   "n": 4,
+   "tag": "Business Growth Strategies",
+   "title": "Starting Strong: Financial Foundations for New Businesses",
+   "img": "post-4",
+   "alt": "A start-up plan sketched on a desk with a calculator, clock and notebook",
+   "summary": "The accounting, tax and cash-flow habits that give a new business a steady footing."
+  },
+  {
+   "n": 5,
+   "tag": "Business Growth Strategies",
+   "title": "Navigating International Financial Regulations: A Guide for Growing Businesses",
+   "img": "post-5",
+   "alt": "Hands working on financial charts over a glowing world map",
+   "summary": "Reporting, tax and compliance questions to settle before a business crosses borders."
+  },
+  {
+   "n": 6,
+   "tag": "Business Growth Strategies",
+   "title": "Best Practices in Financial Policy Documentation for Mid-Sized Companies",
+   "img": "post-6",
+   "alt": "A person writing in a notebook beside printed charts and a laptop",
+   "summary": "How mid-sized companies can document financial policies so they are followed, not filed away."
+  }
+ ]
+}

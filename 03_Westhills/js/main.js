@@ -1,121 +1,15 @@
 /*
-  Westhills homepage — motion and behaviour.
-  Lenis smooth scroll driving GSAP ScrollTrigger; SplitText line reveals.
-
-  ?shot  screenshot mode: no smooth scroll, no reveals, every state settled.
+  Westhills homepage — the parts only the homepage has: the hero intro,
+  the services photo stack, and the section choreography. Shared behaviour
+  (scroll, nav, forms, headlines and fades) lives in site.js.
 */
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  var ready = function () { root.classList.add('is-ready'); };
-  var $ = function (s, el) { return (el || document).querySelector(s); };
-  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-
-  var params = new URLSearchParams(location.search);
-  var shot = params.has('shot');
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasGsap = !!(window.gsap && window.ScrollTrigger && window.SplitText);
-  var animate = hasGsap && !reduce && !shot;
-  var canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var lenis = null;
-
-  if (shot) {
-    root.classList.add('is-shot');
-    // Full-page captures never scroll, so lazy images would stay blank
-    $$('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
-  }
-  if (hasGsap) gsap.registerPlugin(ScrollTrigger, SplitText);
-
-  /* ---------- Smooth scroll ---------- */
-
-  function mountScroll() {
-    if (!animate || !window.Lenis) return;
-    lenis = new Lenis({ autoRaf: false, duration: 1.15 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  function scrollToTarget(hash) {
-    var target = hash === '#home' ? 0 : $(hash);
-    if (target === null) return;
-    var navH = $('[data-nav]').offsetHeight;
-    if (lenis) {
-      // Lenis already honours html { scroll-padding-top } (the nav height)
-      lenis.scrollTo(target, { duration: 1.4 });
-    } else {
-      var y = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY - navH + 1;
-      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }
-
-  /* ---------- Navigation ---------- */
-
-  var nav = $('[data-nav]');
-  var burger = $('[data-burger]');
-  var menu = $('[data-menu]');
-  var menuOpen = false;
-
-  function setMenu(open) {
-    menuOpen = open;
-    menu.hidden = !open;
-    burger.setAttribute('aria-expanded', String(open));
-    $('[data-burger-label]').textContent = open ? 'Close menu' : 'Open menu';
-    nav.classList.remove('is-hidden');
-    if (lenis) open ? lenis.stop() : lenis.start();
-    if (open && animate) {
-      gsap.fromTo($$('li, .btn', menu), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'expo.out' });
-    }
-  }
-
-  function mountNav() {
-    burger.addEventListener('click', function () { setMenu(!menuOpen); });
-    addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menuOpen) {
-        setMenu(false);
-        burger.focus();
-      }
-    });
-    matchMedia('(min-width: 1024px)').addEventListener('change', function (m) {
-      if (m.matches && menuOpen) setMenu(false);
-    });
-
-    $$('[data-scroll]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var hash = a.getAttribute('href');
-        if (!hash || hash.charAt(0) !== '#') return;
-        e.preventDefault();
-        if (menuOpen) setMenu(false);
-        scrollToTarget(hash);
-      });
-    });
-
-    // Hide while scrolling down, come back on the way up
-    var lastY = window.scrollY;
-    addEventListener('scroll', function () {
-      var y = window.scrollY;
-      if (!menuOpen && !shot) nav.classList.toggle('is-hidden', y > lastY && y > 300);
-      lastY = y;
-    }, { passive: true });
-
-    // Current section in the menu
-    var links = $$('[data-nav-link]');
-    var setCurrent = function (id) {
-      links.forEach(function (l) { l.setAttribute('aria-current', String(l.dataset.navLink === id)); });
-    };
-    setCurrent('home');
-    if (!hasGsap) return;
-    ['home', 'services', 'about', 'blogs', 'contact'].forEach(function (id) {
-      var el = document.getElementById(id);
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 45%',
-        end: 'bottom 45%',
-        onToggle: function (self) { if (self.isActive) setCurrent(id); },
-      });
-    });
-  }
+  var Site = window.Site;
+  var $ = Site.$;
+  var $$ = Site.$$;
+  var animate = Site.animate;
 
   /* ---------- Services: one photo per service ---------- */
 
@@ -157,7 +51,7 @@
     });
 
     // Touch screens can't hover: cycle the photos while the section is in view
-    if (!canHover && animate) {
+    if (!Site.canHover && animate) {
       var timer = null;
       new IntersectionObserver(function (e) {
         clearInterval(timer);
@@ -166,51 +60,14 @@
     }
   }
 
-  /* ---------- Toasts and the newsletter form (demo: nothing is sent) ---------- */
-
-  var toastEl = $('[data-toast-el]');
-  var toastTimer;
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('is-on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3200);
-  }
-
-  function mountForms() {
-    $$('[data-toast]').forEach(function (b) {
-      b.addEventListener('click', function () { toast(b.dataset.toast); });
-    });
-
-    var form = $('[data-newsletter]');
-    var input = $('input', form);
-    var status = $('[data-newsletter-status]');
-    input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!input.value.trim() || !input.checkValidity()) {
-        input.setAttribute('aria-invalid', 'true');
-        status.textContent = input.value.trim() ? 'That email address looks incomplete.' : 'Please enter your email address.';
-        input.focus();
-        return;
-      }
-      status.textContent = 'Thanks! This is a design demo, so you haven\'t been subscribed to anything.';
-      form.reset();
-    });
-  }
-
   /* ---------- Motion ---------- */
-
-  function splitLines(el) {
-    return SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-  }
 
   function intro() {
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    var titles = $$('.hero [data-split]').map(splitLines);
+    var titles = $$('.hero [data-split]').map(Site.splitLines);
     var lines = titles.reduce(function (all, s) { return all.concat(s.lines); }, []);
 
-    tl.from(nav, { yPercent: -100, duration: 1.1 }, 0.1)
+    tl.from('[data-nav]', { yPercent: -100, duration: 1.1 }, 0.1)
       .fromTo('[data-hero-photo]', { clipPath: 'inset(100% 0% 0% 0%)' },
         { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.15)
       .from('[data-hero-photo] img', { scale: 1.3, duration: 2, ease: 'expo.inOut' }, 0.15)
@@ -229,33 +86,11 @@
   }
 
   function reveals() {
-    var once = function (trigger, start) {
-      return { trigger: trigger, start: start || 'top 85%', once: true };
-    };
+    var once = Site.once;
 
-    // Headlines rise line by line
-    $$('[data-split]').forEach(function (el) {
-      if (el.closest('.hero')) return;
-      var s = splitLines(el);
-      gsap.from(s.lines, {
-        yPercent: 115, duration: 1.2, stagger: 0.1, ease: 'expo.out',
-        scrollTrigger: once(el),
-        onComplete: function () { s.revert(); },
-      });
-    });
-
-    $$('[data-fade]').forEach(function (el) {
-      if (el.closest('.hero')) return;
-      gsap.from(el, { opacity: 0, y: 24, duration: 1.1, ease: 'expo.out', scrollTrigger: once(el) });
-    });
-
-    // Groups that arrive one after another
-    [['.why__list', '.why-item'], ['.footer__grid', '[data-stagger]']].forEach(function (g) {
-      var parent = $(g[0]);
-      gsap.from($$(g[1], parent), {
-        opacity: 0, y: 30, duration: 1, stagger: 0.1, ease: 'expo.out',
-        scrollTrigger: once(parent),
-      });
+    gsap.from('.why-item', {
+      opacity: 0, y: 30, duration: 1, stagger: 0.1, ease: 'expo.out',
+      scrollTrigger: once('.why__list'),
     });
 
     // Services: gold block grows, photo wipes in, rows and rules draw
@@ -300,32 +135,11 @@
     });
   }
 
-  /* ---------- Start ---------- */
-
-  function init() {
-    mountScroll();
-    mountNav();
+  Site.ready(function () {
     mountServices();
-    mountForms();
-
     if (animate) {
       intro();
       reveals();
     }
-    ready();
-
-    if (shot) {
-      var id = params.get('shot');
-      var el = id && document.getElementById(id);
-      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - nav.offsetHeight);
-    } else if (location.hash) {
-      scrollToTarget(location.hash);
-    }
-  }
-
-  // Split lines only once the fonts are in (line breaks depend on them)
-  Promise.race([
-    document.fonts ? document.fonts.ready : Promise.resolve(),
-    new Promise(function (r) { setTimeout(r, 1500); }),
-  ]).then(init);
+  });
 })();
