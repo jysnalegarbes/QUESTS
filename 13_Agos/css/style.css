@@ -6,15 +6,15 @@
 */
 
 :root {
-  --blue: #4a80ff;
-  --royal: #004cff;
-  --navy: #031c59;
-  --deep: #031f5e;
+  --blue: #C8691F;
+  --royal: #0F5C5A;
+  --navy: #0A2E2D;
+  --deep: #0C3634;
   --ink: #000;
   --grey: #f2f2f2;
-  --sky: #d9edff;
+  --sky: #FBEBDD;
   --white: #fff;
-  --grad: linear-gradient(90deg, #2b4d99 0%, #4a80ff 100%);
+  --grad: linear-gradient(90deg, #0F5C5A 0%, #C8691F 100%);
 
   --sans: 'Mulish', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --script: 'Mrs Saint Delafield', cursive;
@@ -195,7 +195,7 @@ ul {
 
 .btn--fill:hover {
   translate: 0 -2px;
-  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(74, 128, 255, 0.35);
+  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(200, 105, 31, 0.35);
 }
 
 .btn--fill:hover::after {
@@ -280,7 +280,7 @@ a:hover > .more .arrow {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 calc(8 * var(--u)) calc(30 * var(--u)) rgba(3, 28, 89, 0.08);
+  box-shadow: 0 calc(8 * var(--u)) calc(30 * var(--u)) rgba(10, 46, 45, 0.08);
 }
 
 .logo {
@@ -477,7 +477,7 @@ a:hover > .more .arrow {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle at 50% 45%, #e3eeff 0%, #cfe0ff 60%, #bcd3ff 100%);
+  background: radial-gradient(circle at 50% 45%, #EAF4F2 0%, #D5E8E5 60%, #BEDAD6 100%);
   opacity: 0;
   transform: scale(0.6);
   border-radius: 50%;
@@ -493,14 +493,14 @@ a:hover > .more .arrow {
 .prod__img {
   margin: auto 0;
   transition: translate 0.8s var(--ease), scale 0.8s var(--ease), rotate 0.8s var(--ease), filter 0.8s var(--ease);
-  filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(3, 28, 89, 0.08));
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(10, 46, 45, 0.08));
 }
 
 .prod__card:hover .prod__img {
   translate: 0 calc(-10 * var(--u));
   scale: 1.06;
   rotate: -3deg;
-  filter: drop-shadow(0 calc(24 * var(--u)) calc(22 * var(--u)) rgba(3, 28, 89, 0.18));
+  filter: drop-shadow(0 calc(24 * var(--u)) calc(22 * var(--u)) rgba(10, 46, 45, 0.18));
 }
 
 .prod__img--pipes { width: calc(258 * var(--u)); }
@@ -562,7 +562,7 @@ a:hover > .more .arrow {
 
 .svc:hover {
   translate: 0 calc(-8 * var(--u));
-  box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(3, 28, 89, 0.1);
+  box-shadow: 0 calc(24 * var(--u)) calc(60 * var(--u)) rgba(10, 46, 45, 0.1);
 }
 
 .svc__icon {
@@ -704,7 +704,7 @@ a:hover > .more .arrow {
   color: var(--white);
   background: var(--blue);
   border-radius: 100px;
-  box-shadow: 0 calc(10 * var(--u)) calc(15 * var(--u)) rgba(74, 128, 255, 0.4);
+  box-shadow: 0 calc(10 * var(--u)) calc(15 * var(--u)) rgba(200, 105, 31, 0.4);
 }
 
 .stat strong {
@@ -885,7 +885,7 @@ a:hover > .more .arrow {
   position: absolute;
   inset: auto 0 0;
   height: calc(225 * var(--u));
-  background: linear-gradient(to top, #031c59 0%, rgba(5, 61, 191, 0) 100%);
+  background: linear-gradient(to top, #0A2E2D 0%, rgba(15, 92, 90, 0) 100%);
   pointer-events: none;
 }
 
@@ -1012,7 +1012,7 @@ a:hover > .more .arrow {
 }
 
 .news__field:focus-within {
-  box-shadow: 0 0 0 calc(4 * var(--u)) rgba(74, 128, 255, 0.45);
+  box-shadow: 0 0 0 calc(4 * var(--u)) rgba(200, 105, 31, 0.45);
 }
 
 .news__field input {
@@ -1139,7 +1139,7 @@ a:hover > .more .arrow {
   color: var(--white);
   background: var(--navy);
   border-radius: 100px;
-  box-shadow: 0 10px 30px rgba(3, 28, 89, 0.3);
+  box-shadow: 0 10px 30px rgba(10, 46, 45, 0.3);
   opacity: 0;
   translate: -50% 20px;
   pointer-events: none;
@@ -1365,7 +1365,7 @@ a:hover > .more .arrow {
     margin-top: 32px;
     padding: 24px 18px;
     border-radius: 24px;
-    box-shadow: 0 12px 40px rgba(3, 28, 89, 0.08);
+    box-shadow: 0 12px 40px rgba(10, 46, 45, 0.08);
   }
 
   .svc__icon {
