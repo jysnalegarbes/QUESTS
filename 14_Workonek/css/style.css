@@ -5,10 +5,21 @@
   Below 1024px a stacked mobile layout applies (no mobile frame in Figma).
 */
 
+/*
+  Palettes. The names are the original roles: --navy = dark brand, --blue =
+  bright brand, --yellow = accent (buttons, highlights). Pick one with
+  ?palette=wine|indigo|slate (set on <html> by the head script); no
+  parameter = the original navy/blue/yellow. The logo follows the palette.
+*/
 :root {
   --navy: #1e3a8a;
   --blue: #3b82f6;
   --yellow: #facc15;
+  --tint: #eef4ff;
+  --navy-rgb: 30, 58, 138;
+  --blue-rgb: 59, 130, 246;
+  --yellow-rgb: 250, 204, 21;
+  --deep-rgb: 15, 30, 72;
   --ink: #181818;
   --grey: #6b7280;
   --mist: #f2f2f2;
@@ -19,6 +30,92 @@
   --u: calc(min(100vw, 1920px) / 1920);
   --col: calc(300 * var(--u));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Wine: burgundy and rose with a warm gold accent */
+:root[data-palette='wine'] {
+  --navy: #5a1a2c;
+  --blue: #b0405a;
+  --yellow: #f2b84b;
+  --tint: #fbeef1;
+  --navy-rgb: 90, 26, 44;
+  --blue-rgb: 176, 64, 90;
+  --yellow-rgb: 242, 184, 75;
+  --deep-rgb: 45, 10, 20;
+}
+
+/* Indigo: deep indigo and violet with a coral accent */
+:root[data-palette='indigo'] {
+  --navy: #24215e;
+  --blue: #6152e0;
+  --yellow: #ff8566;
+  --tint: #efedff;
+  --navy-rgb: 36, 33, 94;
+  --blue-rgb: 97, 82, 224;
+  --yellow-rgb: 255, 133, 102;
+  --deep-rgb: 18, 16, 50;
+}
+
+/* Slate: charcoal blue and steel with an orange accent */
+:root[data-palette='slate'] {
+  --navy: #1c2b3a;
+  --blue: #3f7ca6;
+  --yellow: #ff9a3c;
+  --tint: #edf3f8;
+  --navy-rgb: 28, 43, 58;
+  --blue-rgb: 63, 124, 166;
+  --yellow-rgb: 255, 154, 60;
+  --deep-rgb: 12, 20, 30;
+}
+
+/* The world map is a blue photo: with another palette it keeps only its light
+   and takes the section's colour */
+:root[data-palette] .services__bg img {
+  filter: grayscale(1) contrast(1.15);
+  mix-blend-mode: screen;
+}
+
+/* Hidden SVG sprite (the logo mark, reused by the watermarks and footer logo) */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Palette switcher (only with ?palette in the URL) */
+.palettes {
+  position: fixed;
+  z-index: 90;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  font: 600 13px/1 system-ui, sans-serif;
+  background: rgba(20, 20, 20, 0.86);
+  border-radius: 100px;
+  backdrop-filter: blur(8px);
+}
+
+.palettes a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px 8px 8px;
+  color: #fff;
+  border-radius: 100px;
+}
+
+.palettes a[aria-current] {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.palettes i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw1) 50%, var(--sw2) 50%);
 }
 
 *,
@@ -187,7 +284,7 @@ ul {
 .btn:hover {
   color: var(--white);
   translate: 0 -2px;
-  box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(30, 58, 138, 0.25);
+  box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(var(--navy-rgb), 0.25);
 }
 
 .btn:hover::before {
@@ -287,7 +384,7 @@ ul {
 
 .header.is-compact {
   height: calc(114 * var(--u));
-  box-shadow: 0 calc(10 * var(--u)) calc(40 * var(--u)) rgba(30, 58, 138, 0.25);
+  box-shadow: 0 calc(10 * var(--u)) calc(40 * var(--u)) rgba(var(--navy-rgb), 0.25);
 }
 
 .logo {
@@ -376,7 +473,8 @@ ul {
   flex: none;
   width: calc(41 * var(--u));
   height: calc(41 * var(--u));
-  background: center / contain no-repeat;
+  background: var(--blue) center / contain no-repeat;
+  border-radius: 50%;
 }
 
 .topbar__ic--pin { background-image: url(../assets/svg/ic-pin.svg); }
@@ -499,7 +597,7 @@ ul {
   display: flex;
   justify-content: center;
   padding: calc(160 * var(--u)) 20px 20px;
-  background: rgba(15, 30, 72, 0.6);
+  background: rgba(var(--deep-rgb), 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -529,7 +627,7 @@ ul {
 
 .search__panel input:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 0 3px rgba(var(--blue-rgb), 0.25);
 }
 
 .search__close {
@@ -560,7 +658,7 @@ ul {
 
 .search__results a:hover,
 .search__results a:focus-visible {
-  background: #eef4ff;
+  background: var(--tint);
 }
 
 .search__results small {
@@ -650,6 +748,7 @@ ul {
   left: calc(-256 * var(--u));
   top: calc(-95 * var(--u));
   width: calc(1068 * var(--u));
+  aspect-ratio: 1;
   opacity: 0.1;
   pointer-events: none;
   clip-path: inset(calc(95 * var(--u)) 0 calc(244 * var(--u)) calc(256 * var(--u)));
@@ -688,7 +787,7 @@ ul {
   padding: calc(31 * var(--u)) calc(37 * var(--u)) calc(32 * var(--u)) calc(38 * var(--u));
   background: var(--white);
   border-radius: calc(12 * var(--u));
-  box-shadow: 0 calc(20 * var(--u)) calc(60 * var(--u)) rgba(30, 58, 138, 0.08);
+  box-shadow: 0 calc(20 * var(--u)) calc(60 * var(--u)) rgba(var(--navy-rgb), 0.08);
   overflow: hidden;
 }
 
@@ -767,7 +866,7 @@ ul {
 .field select:focus,
 .field textarea:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  box-shadow: 0 0 0 3px rgba(var(--blue-rgb), 0.18);
 }
 
 .field input:focus + label,
@@ -845,7 +944,7 @@ ul {
 }
 
 .stepper button:hover {
-  background: #eef4ff;
+  background: var(--tint);
 }
 
 .stepper input {
@@ -903,7 +1002,7 @@ ul {
 
 .captcha__new:hover {
   rotate: 180deg;
-  background: #eef4ff;
+  background: var(--tint);
 }
 
 .btn--submit {
@@ -1125,7 +1224,7 @@ ul {
 .ind:hover {
   color: var(--white);
   translate: 0 calc(-6 * var(--u));
-  box-shadow: 0 calc(24 * var(--u)) calc(50 * var(--u)) rgba(30, 58, 138, 0.28);
+  box-shadow: 0 calc(24 * var(--u)) calc(50 * var(--u)) rgba(var(--navy-rgb), 0.28);
 }
 
 .ind:hover::before {
@@ -1179,7 +1278,7 @@ ul {
 
 .quad__panel--grad {
   padding: calc(30 * var(--u)) calc(144 * var(--u)) 0 calc(74 * var(--u));
-  background: linear-gradient(225deg, #3b82f6 0%, #1e3a8a 55%);
+  background: linear-gradient(225deg, var(--blue) 0%, var(--navy) 55%);
 }
 
 .quad__panel--navy {
@@ -1448,7 +1547,7 @@ ul {
 
 .job:hover {
   translate: 0 calc(-10 * var(--u));
-  box-shadow: 0 calc(28 * var(--u)) calc(50 * var(--u)) rgba(30, 58, 138, 0.18);
+  box-shadow: 0 calc(28 * var(--u)) calc(50 * var(--u)) rgba(var(--navy-rgb), 0.18);
 }
 
 .job h3 {
@@ -1490,6 +1589,7 @@ ul {
   left: calc(1239 * var(--u));
   top: calc(-46 * var(--u));
   width: calc(908 * var(--u));
+  aspect-ratio: 1;
   opacity: 0.05;
   pointer-events: none;
 }
@@ -1499,9 +1599,11 @@ ul {
   gap: calc(111 * var(--u));
 }
 
-.footer__logo img {
+.footer__logo-svg {
+  display: block;
   width: calc(112 * var(--u));
   min-width: 80px;
+  aspect-ratio: 130 / 157;
 }
 
 .label {
@@ -1563,7 +1665,7 @@ ul {
 
 .fnews input:focus {
   border-color: var(--yellow);
-  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+  box-shadow: 0 0 0 3px rgba(var(--yellow-rgb), 0.25);
 }
 
 .fnews .btn {
@@ -1622,6 +1724,12 @@ ul {
   transition: rotate 0.6s var(--ease), scale 0.4s var(--ease);
 }
 
+/* The circle behind the platform glyph is painted here, in the accent */
+.socials img {
+  background: var(--yellow);
+  border-radius: 50%;
+}
+
 .socials .ig {
   display: grid;
   place-items: center;
@@ -1674,7 +1782,7 @@ ul {
   color: var(--white);
   background: var(--navy);
   border-radius: 100px;
-  box-shadow: 0 10px 30px rgba(30, 58, 138, 0.35);
+  box-shadow: 0 10px 30px rgba(var(--navy-rgb), 0.35);
   opacity: 0;
   translate: -50% 20px;
   pointer-events: none;

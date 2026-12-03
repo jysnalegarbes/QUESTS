@@ -569,9 +569,36 @@
     imgs.forEach(function (im) { io.observe(im.closest('section, footer, figure') || im.parentNode); });
   }
 
+  /* ---------- Palette switcher (?palette in the URL) ---------- */
+
+  function mountPalettes() {
+    if (!params.has('palette') || shot) return;
+    var current = root.getAttribute('data-palette') || 'original';
+    var list = [
+      ['original', 'Original', '#1e3a8a', '#facc15'],
+      ['wine', 'Wine', '#5a1a2c', '#f2b84b'],
+      ['indigo', 'Indigo', '#24215e', '#ff8566'],
+      ['slate', 'Slate', '#1c2b3a', '#ff9a3c'],
+    ];
+    var nav = document.createElement('nav');
+    nav.className = 'palettes';
+    nav.setAttribute('aria-label', 'Palette options');
+    list.forEach(function (p) {
+      var a = document.createElement('a');
+      var url = new URL(location.href);
+      url.searchParams.set('palette', p[0]);
+      a.href = url.pathname + url.search;
+      if (p[0] === current) a.setAttribute('aria-current', 'true');
+      a.innerHTML = '<i style="--sw1:' + p[2] + ';--sw2:' + p[3] + '"></i>' + p[1];
+      nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+  }
+
   /* ---------- Start ---------- */
 
   function start() {
+    mountPalettes();
     mountPreload();
     mountScroll();
     buildIndex();
