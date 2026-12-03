@@ -247,27 +247,23 @@ ul {
 
 .topbar__logo .logo-svg {
   display: block;
-  width: max(180px, calc(300 * var(--u)));
+  width: max(107px, calc(179 * var(--u)));
   color: #000;
 }
 
-/* Logo (SVG sprite in partials/header.html). ?logo=1|2|3 sets data-logo on
-   <html>; none = 1. Fill follows the text colour. */
+/* Logo: SVG sprite in partials/header.html (navbar = wordmark only, footer =
+   F mark + wordmark). Fill follows the text colour. */
 .logo-svg {
-  aspect-ratio: 6;
   fill: currentColor;
   overflow: visible;
 }
 
-.logo-opt {
-  display: none;
+.logo-svg--word {
+  aspect-ratio: 179 / 50;
 }
 
-:root:not([data-logo]) .logo-opt--1,
-:root[data-logo='1'] .logo-opt--1,
-:root[data-logo='2'] .logo-opt--2,
-:root[data-logo='3'] .logo-opt--3 {
-  display: inline;
+.footer__logo {
+  aspect-ratio: 240 / 50;
 }
 
 .sprite {
@@ -275,30 +271,6 @@ ul {
   width: 0;
   height: 0;
   overflow: hidden;
-}
-
-/* Option switcher (only with ?logo in the URL) */
-.opts {
-  position: fixed;
-  z-index: 200;
-  left: 16px;
-  bottom: 16px;
-  display: flex;
-  gap: 6px;
-  padding: 6px;
-  font: 600 13px/1 system-ui, sans-serif;
-  background: rgba(20, 20, 20, 0.86);
-  border-radius: 100px;
-}
-
-.opts a {
-  padding: 9px 14px;
-  color: #fff;
-  border-radius: 100px;
-}
-
-.opts a[aria-current] {
-  background: rgba(255, 255, 255, 0.22);
 }
 
 .topbar__nav {
@@ -1704,7 +1676,7 @@ ul {
   }
 
   .topbar__logo .logo-svg {
-    width: 150px;
+    width: 90px;
   }
 
   .topbar__nav,

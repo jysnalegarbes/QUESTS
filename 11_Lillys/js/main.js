@@ -392,30 +392,9 @@
     imgs.forEach(function (im) { io.observe(im.closest('section, footer') || im.parentNode); });
   }
 
-  /* ---------- Logo option switcher (?logo in the URL) ---------- */
-
-  function mountLogoOptions() {
-    if (!params.has('logo') || shot) return;
-    var current = root.getAttribute('data-logo') || '1';
-    var nav = document.createElement('nav');
-    nav.className = 'opts';
-    nav.setAttribute('aria-label', 'Logo options');
-    ['1', '2', '3'].forEach(function (n) {
-      var a = document.createElement('a');
-      var url = new URL(location.href);
-      url.searchParams.set('logo', n);
-      a.href = url.pathname + url.search;
-      a.textContent = 'Logo ' + n;
-      if (n === current) a.setAttribute('aria-current', 'true');
-      nav.appendChild(a);
-    });
-    document.body.appendChild(nav);
-  }
-
   /* ---------- Start ---------- */
 
   function start() {
-    mountLogoOptions();
     mountPreload();
     mountScroll();
     mountMenu();

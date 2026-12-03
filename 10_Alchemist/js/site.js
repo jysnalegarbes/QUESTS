@@ -35,27 +35,6 @@
     hasGsap: hasGsap, animate: animate, lenis: null,
   };
 
-  /* ---------- Logo option switcher (?logo in the URL) ---------- */
-
-  if (params.has('logo') && !shot) {
-    document.addEventListener('DOMContentLoaded', function () {
-      var current = root.getAttribute('data-logo') || '1';
-      var nav = document.createElement('nav');
-      nav.className = 'opts';
-      nav.setAttribute('aria-label', 'Logo options');
-      ['1', '2', '3'].forEach(function (n) {
-        var a = document.createElement('a');
-        var url = new URL(location.href);
-        url.searchParams.set('logo', n);
-        a.href = url.pathname + url.search;
-        a.textContent = 'Logo ' + n;
-        if (n === current) a.setAttribute('aria-current', 'true');
-        nav.appendChild(a);
-      });
-      document.body.appendChild(nav);
-    });
-  }
-
   /* ---------- Formatting ---------- */
 
   Site.money = function (n) {
