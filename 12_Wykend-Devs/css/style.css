@@ -5,10 +5,26 @@
   Below 1024px a stacked mobile layout applies (no mobile frame in Figma).
 */
 
+/*
+  Palettes. --red is the brand colour, whatever its hue (the names are from the
+  original red design). Pick one with ?palette=cobalt|pine|plum (set on <html>
+  by the head script); no parameter = the original red.
+*/
 :root {
-  --red: #ab282e;
-  --rose: #c66264;
-  --coral: #ff7d7d;
+  --red: #ab282e;        /* brand: panels, headings, highlight block */
+  --rose: #c66264;       /* mid tone: number badges, button bases */
+  --coral: #ff7d7d;      /* bright: primary button face, highlight wipe */
+  --on-face: #fff;       /* text on the primary button face */
+  --face-hi: #ff0d12;    /* primary button inner shadows */
+  --face-lo: rgba(255, 204, 207, 0.4);
+  --soft-hi: #f58285;    /* white button inner shadows */
+  --soft-lo: rgba(245, 130, 133, 0.25);
+  --blush: #f4b5b6;      /* nav button base */
+  --mark: #c74c52;       /* background marks on the brand panels */
+  --brand-rgb: 171, 40, 46;
+  --tint-rgb: 207, 163, 163;
+  --deep-rgb: 135, 0, 5;
+  --soft-rgb: 199, 97, 99;
   --ink: #202020;
   --white: #fff;
 
@@ -18,6 +34,98 @@
   --u: calc(min(100vw, 1920px) / 1920);
   --pad: calc(100 * var(--u));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cobalt: electric blue, white text throughout */
+:root[data-palette='cobalt'] {
+  --red: #2433c2;
+  --rose: #5d6be0;
+  --coral: #5466f5;
+  --on-face: #fff;
+  --face-hi: #2f45ff;
+  --face-lo: rgba(200, 208, 255, 0.4);
+  --soft-hi: #8e9bff;
+  --soft-lo: rgba(142, 155, 255, 0.25);
+  --blush: #c3cafb;
+  --mark: #3d4cd4;
+  --brand-rgb: 36, 51, 194;
+  --tint-rgb: 163, 170, 220;
+  --deep-rgb: 10, 18, 110;
+  --soft-rgb: 93, 107, 224;
+  --ink: #161a33;
+}
+
+/* Pine: deep green with lime buttons (dark text on lime) */
+:root[data-palette='pine'] {
+  --red: #17533b;
+  --rose: #4b8a6c;
+  --coral: #b8ef4a;
+  --on-face: #0f2a1e;
+  --face-hi: #8fd11c;
+  --face-lo: rgba(240, 255, 200, 0.5);
+  --soft-hi: #9fd3b8;
+  --soft-lo: rgba(159, 211, 184, 0.3);
+  --blush: #b7dcc9;
+  --mark: #2a6b50;
+  --brand-rgb: 23, 83, 59;
+  --tint-rgb: 160, 200, 180;
+  --deep-rgb: 5, 40, 25;
+  --soft-rgb: 75, 138, 108;
+  --ink: #14201b;
+}
+
+/* Plum: deep violet with tangerine buttons (dark text on orange) */
+:root[data-palette='plum'] {
+  --red: #4b1f6f;
+  --rose: #8a5bb3;
+  --coral: #ff7a3d;
+  --on-face: #2a0f3d;
+  --face-hi: #ff5a0a;
+  --face-lo: rgba(255, 220, 200, 0.45);
+  --soft-hi: #c9a3eb;
+  --soft-lo: rgba(201, 163, 235, 0.3);
+  --blush: #dcc6ef;
+  --mark: #5e2f87;
+  --brand-rgb: 75, 31, 111;
+  --tint-rgb: 190, 165, 215;
+  --deep-rgb: 40, 10, 60;
+  --soft-rgb: 138, 91, 179;
+  --ink: #1e1426;
+}
+
+/* Palette switcher (only with ?palette in the URL) */
+.palettes {
+  position: fixed;
+  z-index: 90;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  font: 600 13px/1 system-ui, sans-serif;
+  background: rgba(20, 20, 20, 0.86);
+  border-radius: 100px;
+  backdrop-filter: blur(8px);
+}
+
+.palettes a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px 8px 8px;
+  color: #fff;
+  border-radius: 100px;
+}
+
+.palettes a[aria-current] {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.palettes i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sw1) 50%, var(--sw2) 50%);
 }
 
 *,
@@ -139,9 +247,9 @@ ol {
   --px: calc(38 * var(--u));
   --base: var(--red);
   --face: var(--coral);
-  --text: var(--white);
-  --hi: #ff0d12;
-  --lo: rgba(255, 204, 207, 0.4);
+  --text: var(--on-face);
+  --hi: var(--face-hi);
+  --lo: var(--face-lo);
   position: relative;
   display: inline-block;
   padding-bottom: var(--drop);
@@ -190,8 +298,8 @@ ol {
   --face: var(--white);
   --text: var(--red);
   --base: var(--rose);
-  --hi: #f58285;
-  --lo: rgba(245, 130, 133, 0.25);
+  --hi: var(--soft-hi);
+  --lo: var(--soft-lo);
 }
 
 .btn--card {
@@ -219,7 +327,7 @@ ol {
   --fs: calc(18 * var(--u));
   --px: calc(13 * var(--u));
   --text: var(--rose);
-  --base: #f4b5b6;
+  --base: var(--blush);
 }
 
 .btn--nav .btn__face {
@@ -234,6 +342,20 @@ ol {
   width: 100%;
   pointer-events: none;
   user-select: none;
+  /* The SVG is an alpha mask, filled with the palette's mark colour */
+  background: var(--mark);
+  -webkit-mask: var(--mark-svg) 0 0 / 100% 100% no-repeat;
+  mask: var(--mark-svg) 0 0 / 100% 100% no-repeat;
+}
+
+.mark--about {
+  --mark-svg: url(../assets/svg/mark-about.svg);
+  aspect-ratio: 1720 / 1642;
+}
+
+.mark--cta {
+  --mark-svg: url(../assets/svg/mark-cta.svg);
+  aspect-ratio: 1715 / 561;
 }
 
 /* ---------- Header ---------- */
@@ -265,7 +387,7 @@ ol {
 
 .header.is-compact .header__bar {
   height: calc(76 * var(--u));
-  box-shadow: 0 calc(12 * var(--u)) calc(40 * var(--u)) rgba(171, 40, 46, 0.14);
+  box-shadow: 0 calc(12 * var(--u)) calc(40 * var(--u)) rgba(var(--brand-rgb), 0.14);
 }
 
 .header__links {
@@ -298,7 +420,7 @@ ol {
 
 .navlink:hover {
   color: var(--red);
-  background: rgba(207, 163, 163, 0.22);
+  background: rgba(var(--tint-rgb), 0.22);
 }
 
 .header__logo {
@@ -372,16 +494,27 @@ ol {
   color: var(--white);
 }
 
-.hl__bg {
+.hl__bg,
+.hl__wipe {
   position: absolute;
   inset: calc(6 * var(--u)) 0 calc(-6 * var(--u));
   background: var(--red);
   transform-origin: left center;
 }
 
+/* Bright bar that sweeps across the block (intro + the repeating beat) */
+.hl__wipe {
+  background: var(--coral);
+  transform: scaleX(0);
+}
+
 .hl__text {
   position: relative;
   display: block;
+}
+
+.hl__char {
+  will-change: transform;
 }
 
 .hero__sub {
@@ -443,7 +576,7 @@ ol {
   text-align: left;
   background: var(--white);
   border-radius: calc(32 * var(--u));
-  box-shadow: 0 calc(15 * var(--u)) calc(30 * var(--u)) rgba(135, 0, 5, 0.5);
+  box-shadow: 0 calc(15 * var(--u)) calc(30 * var(--u)) rgba(var(--deep-rgb), 0.5);
   rotate: var(--r);
   pointer-events: auto;
   transition: rotate 0.6s var(--ease), translate 0.6s var(--ease);
@@ -537,7 +670,7 @@ ol {
   color: var(--red);
   background: var(--white);
   border-radius: calc(32 * var(--u));
-  box-shadow: 0 calc(15 * var(--u)) calc(20 * var(--u)) rgba(199, 97, 99, 0.3);
+  box-shadow: 0 calc(15 * var(--u)) calc(20 * var(--u)) rgba(var(--soft-rgb), 0.3);
 }
 
 .svc__num {
@@ -647,7 +780,7 @@ html.deck-on .svc {
   text-align: left;
   background: var(--white);
   border-radius: calc(32 * var(--u));
-  box-shadow: 0 calc(15 * var(--u)) calc(40 * var(--u)) rgba(171, 40, 46, 0.25);
+  box-shadow: 0 calc(15 * var(--u)) calc(40 * var(--u)) rgba(var(--brand-rgb), 0.25);
 }
 
 .proj__media {
@@ -939,7 +1072,7 @@ html.deck-on .svc {
   }
 
   .header.is-compact .header__bar {
-    box-shadow: 0 8px 30px rgba(171, 40, 46, 0.14);
+    box-shadow: 0 8px 30px rgba(var(--brand-rgb), 0.14);
   }
 
   .header__links {
@@ -1037,7 +1170,8 @@ html.deck-on .svc {
     line-height: 1.12;
   }
 
-  .hl__bg {
+  .hl__bg,
+  .hl__wipe {
     inset: 0.04em 0 -0.04em;
   }
 
@@ -1093,7 +1227,7 @@ html.deck-on .svc {
     min-height: 0;
     padding: 24px 20px 26px 22px;
     border-radius: 20px;
-    box-shadow: 0 10px 24px rgba(135, 0, 5, 0.4);
+    box-shadow: 0 10px 24px rgba(var(--deep-rgb), 0.4);
     rotate: calc(var(--r) * 0.4);
   }
 
@@ -1147,7 +1281,7 @@ html.deck-on .svc {
     min-height: 0;
     padding: 24px 22px 26px;
     border-radius: 22px;
-    box-shadow: 0 10px 22px rgba(199, 97, 99, 0.3);
+    box-shadow: 0 10px 22px rgba(var(--soft-rgb), 0.3);
   }
 
   .svc__num {
@@ -1208,7 +1342,7 @@ html.deck-on .svc {
     padding: 12px 12px 20px;
     border-radius: 22px;
     scroll-snap-align: start;
-    box-shadow: 0 10px 26px rgba(171, 40, 46, 0.2);
+    box-shadow: 0 10px 26px rgba(var(--brand-rgb), 0.2);
   }
 
   .proj__media {

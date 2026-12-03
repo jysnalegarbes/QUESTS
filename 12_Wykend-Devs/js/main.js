@@ -230,8 +230,7 @@
       .from('.pill--hero', { y: -90, rotate: -24, opacity: 0, duration: 1.8, ease: 'elastic.out(1, 0.5)' }, 0.45)
       .from('.hero__in', { yPercent: 112, duration: 1.3, stagger: 0.1 }, 0.3)
       .from(bold.chars, { scale: 0, rotate: -35, yPercent: 30, duration: 0.9, stagger: 0.05, ease: 'back.out(3)' }, 0.85)
-      .from('.hl__bg', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' }, 0.6)
-      .fromTo('.hl__text', { clipPath: 'inset(-10% 100% -10% 0%)' }, { clipPath: 'inset(-10% 0% -10% 0%)', duration: 1, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.95)
+      .add(kineticHighlight(), 0.55)
       .from('[data-hero-sub]', { y: 30, opacity: 0, duration: 1.2 }, 1.1)
       .from('[data-hero-ctas] .btn', { y: 50, opacity: 0, duration: 1.3, stagger: 0.1, ease: 'back.out(1.7)' }, 1.2);
 
@@ -240,6 +239,126 @@
       y: function () { return -u(140); }, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
     });
+  }
+
+  /*
+    "Growing Brands" highlight, kinetic:
+    - intro: a bright bar sweeps in, hands over to the brand block as it sweeps
+      out, the letters spring up from under the block's baseline and the block
+      squashes on landing
+    - beat: every few seconds (and on hover) the bar sweeps behind the letters,
+      the block kicks sideways and the letters ripple
+    - scroll: the block leans with the scroll speed
+    The beat and the lean only run while the hero is on screen.
+  */
+  var HL = {
+    beatEvery: 3.6,  // s between beats
+    ripple: -18,     // letter lift on the beat (yPercent)
+    kick: -9,        // block skew on the beat (deg)
+    lean: 0.35,      // skew per unit of scroll velocity (deg)
+    maxLean: 9,      // deg
+  };
+
+  function kineticHighlight() {
+    var hl = $('[data-hl]');
+    var bg = $('.hl__bg', hl);
+    var wipe = $('.hl__wipe', hl);
+    var text = $('.hl__text', hl);
+    var split = SplitText.create(text, { type: 'words,chars', charsClass: 'hl__char' });
+    var chars = split.chars;
+
+    // Hidden now, not when the intro reaches this point
+    gsap.set(bg, { scaleX: 0 });
+    gsap.set(text, { clipPath: 'inset(-30% -6% 0% -6%)' });
+    gsap.set(chars, { yPercent: 118, rotate: 14 });
+
+    var intro = gsap.timeline();
+    intro
+      .fromTo(wipe, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.5, ease: 'power3.inOut' })
+      .set(bg, { scaleX: 1 })
+      .set(wipe, { transformOrigin: '100% 50%' })
+      .to(wipe, { scaleX: 0, duration: 0.55, ease: 'power3.inOut' })
+      .to(chars, { yPercent: 0, rotate: 0, duration: 0.85, stagger: 0.032, ease: 'back.out(2.2)' }, '-=0.4')
+      .fromTo(hl, { scaleX: 1, scaleY: 1 }, {
+        keyframes: [
+          { scaleX: 1.04, scaleY: 0.9, duration: 0.12, ease: 'power2.out' },
+          { scaleX: 1, scaleY: 1, duration: 0.9, ease: 'elastic.out(1, 0.35)' },
+        ],
+      }, '-=0.55')
+      .set(text, { clearProps: 'clipPath' });
+
+    // The beat
+    var beat = gsap.timeline({ paused: true, repeat: -1, repeatDelay: HL.beatEvery });
+    beat
+      .fromTo(wipe, { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.32, ease: 'power3.in' }, 0)
+      .set(wipe, { transformOrigin: '100% 50%' }, 0.32)
+      .to(wipe, { scaleX: 0, duration: 0.4, ease: 'power3.out' }, 0.32)
+      .to(bg, { skewX: HL.kick, duration: 0.22, ease: 'power2.out' }, 0.08)
+      .to(bg, { skewX: 0, duration: 1.1, ease: 'elastic.out(1, 0.3)' }, 0.3)
+      .to(chars, {
+        keyframes: [
+          { yPercent: HL.ripple, rotate: -6, duration: 0.2, ease: 'power2.out' },
+          { yPercent: 0, rotate: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' },
+        ],
+        stagger: 0.035,
+      }, 0.18);
+
+    var onScreen = false;
+    var wake = null;
+    intro.eventCallback('onComplete', function () {
+      ScrollTrigger.create({
+        trigger: '.hero', start: 'top bottom', end: 'bottom top',
+        onToggle: function (st) {
+          onScreen = st.isActive;
+          if (wake) wake.kill();
+          if (onScreen) wake = gsap.delayedCall(1.2, function () { if (onScreen) beat.play(); });
+          else beat.pause();
+        },
+      });
+      // Hover fires a beat now, unless one is already mid-way
+      hl.addEventListener('mouseenter', function () {
+        if (!onScreen || (beat.isActive() && beat.time() < 1.2)) return;
+        beat.play(0);
+      });
+    });
+
+    // Lean with the scroll speed (Lenis velocity, px per frame)
+    if (lenis) {
+      var leanTo = gsap.quickTo(hl, 'skewX', { duration: 0.6, ease: 'power3.out' });
+      gsap.ticker.add(function () {
+        if (!onScreen) return;
+        var v = lenis.velocity || 0;
+        leanTo(Math.max(-HL.maxLean, Math.min(HL.maxLean, -v * HL.lean)));
+      });
+    }
+
+    return intro;
+  }
+
+  /* ---------- Palette switcher (?palette in the URL) ---------- */
+
+  function mountPalettes() {
+    if (!params.has('palette') || shot) return;
+    var current = root.getAttribute('data-palette') || 'red';
+    var list = [
+      ['red', 'Red', '#ab282e', '#ff7d7d'],
+      ['cobalt', 'Cobalt', '#2433c2', '#5466f5'],
+      ['pine', 'Pine', '#17533b', '#b8ef4a'],
+      ['plum', 'Plum', '#4b1f6f', '#ff7a3d'],
+    ];
+    var nav = document.createElement('nav');
+    nav.className = 'palettes';
+    nav.setAttribute('aria-label', 'Palette options');
+    list.forEach(function (p) {
+      var a = document.createElement('a');
+      var url = new URL(location.href);
+      url.searchParams.set('palette', p[0]);
+      a.href = url.pathname + url.search;
+      if (p[0] === current) a.setAttribute('aria-current', 'true');
+      a.innerHTML = '<i style="--sw1:' + p[2] + ';--sw2:' + p[3] + '"></i>' + p[1];
+      nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
   }
 
   function riseLines(el, vars) {
@@ -334,6 +453,7 @@
     mountScroll();
     mountDeck();
     mountRail();
+    mountPalettes();
     if (animate) {
       intro();
       reveals();
