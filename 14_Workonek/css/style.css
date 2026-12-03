@@ -6,20 +6,19 @@
 */
 
 /*
-  Palettes. The names are the original roles: --navy = dark brand, --blue =
-  bright brand, --yellow = accent (buttons, highlights). Pick one with
-  ?palette=wine|indigo|slate (set on <html> by the head script); no
-  parameter = the original navy/blue/yellow. The logo follows the palette.
+  Colours: the wine palette (picked 2026-12-04; was navy/blue/yellow). The
+  names are the original roles: --navy = dark brand, --blue = bright brand,
+  --yellow = accent (buttons, highlights). The logo follows these.
 */
 :root {
-  --navy: #1e3a8a;
-  --blue: #3b82f6;
-  --yellow: #facc15;
-  --tint: #eef4ff;
-  --navy-rgb: 30, 58, 138;
-  --blue-rgb: 59, 130, 246;
-  --yellow-rgb: 250, 204, 21;
-  --deep-rgb: 15, 30, 72;
+  --navy: #5a1a2c;
+  --blue: #b0405a;
+  --yellow: #f2b84b;
+  --tint: #fbeef1;
+  --navy-rgb: 90, 26, 44;
+  --blue-rgb: 176, 64, 90;
+  --yellow-rgb: 242, 184, 75;
+  --deep-rgb: 45, 10, 20;
   --ink: #181818;
   --grey: #6b7280;
   --mist: #f2f2f2;
@@ -32,45 +31,12 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Wine: burgundy and rose with a warm gold accent */
-:root[data-palette='wine'] {
-  --navy: #5a1a2c;
-  --blue: #b0405a;
-  --yellow: #f2b84b;
-  --tint: #fbeef1;
-  --navy-rgb: 90, 26, 44;
-  --blue-rgb: 176, 64, 90;
-  --yellow-rgb: 242, 184, 75;
-  --deep-rgb: 45, 10, 20;
-}
 
-/* Indigo: deep indigo and violet with a coral accent */
-:root[data-palette='indigo'] {
-  --navy: #24215e;
-  --blue: #6152e0;
-  --yellow: #ff8566;
-  --tint: #efedff;
-  --navy-rgb: 36, 33, 94;
-  --blue-rgb: 97, 82, 224;
-  --yellow-rgb: 255, 133, 102;
-  --deep-rgb: 18, 16, 50;
-}
 
-/* Slate: charcoal blue and steel with an orange accent */
-:root[data-palette='slate'] {
-  --navy: #1c2b3a;
-  --blue: #3f7ca6;
-  --yellow: #ff9a3c;
-  --tint: #edf3f8;
-  --navy-rgb: 28, 43, 58;
-  --blue-rgb: 63, 124, 166;
-  --yellow-rgb: 255, 154, 60;
-  --deep-rgb: 12, 20, 30;
-}
 
-/* The world map is a blue photo: with another palette it keeps only its light
-   and takes the section's colour */
-:root[data-palette] .services__bg img {
+/* The world map is a blue photo: it keeps only its light and takes the
+   section's colour */
+.services__bg img {
   filter: grayscale(1) contrast(1.15);
   mix-blend-mode: screen;
 }
@@ -83,40 +49,6 @@
   overflow: hidden;
 }
 
-/* Palette switcher (only with ?palette in the URL) */
-.palettes {
-  position: fixed;
-  z-index: 90;
-  left: 16px;
-  bottom: 16px;
-  display: flex;
-  gap: 6px;
-  padding: 6px;
-  font: 600 13px/1 system-ui, sans-serif;
-  background: rgba(20, 20, 20, 0.86);
-  border-radius: 100px;
-  backdrop-filter: blur(8px);
-}
-
-.palettes a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px 8px 8px;
-  color: #fff;
-  border-radius: 100px;
-}
-
-.palettes a[aria-current] {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.palettes i {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sw1) 50%, var(--sw2) 50%);
-}
 
 *,
 *::before,

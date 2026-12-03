@@ -6,26 +6,25 @@
 */
 
 /*
-  Palettes. --red is the brand colour, whatever its hue (the names are from the
-  original red design). Pick one with ?palette=cobalt|pine|plum (set on <html>
-  by the head script); no parameter = the original red.
+  Colours: the cobalt palette (picked 2026-12-04; was red). --red is the
+  brand colour whatever its hue (the names are from the original red design).
 */
 :root {
-  --red: #ab282e;        /* brand: panels, headings, highlight block */
-  --rose: #c66264;       /* mid tone: number badges, button bases */
-  --coral: #ff7d7d;      /* bright: primary button face, highlight wipe */
+  --red: #2433c2;        /* brand: panels, headings, highlight block */
+  --rose: #5d6be0;       /* mid tone: number badges, button bases */
+  --coral: #5466f5;      /* bright: primary button face, highlight wipe */
   --on-face: #fff;       /* text on the primary button face */
-  --face-hi: #ff0d12;    /* primary button inner shadows */
-  --face-lo: rgba(255, 204, 207, 0.4);
-  --soft-hi: #f58285;    /* white button inner shadows */
-  --soft-lo: rgba(245, 130, 133, 0.25);
-  --blush: #f4b5b6;      /* nav button base */
-  --mark: #c74c52;       /* background marks on the brand panels */
-  --brand-rgb: 171, 40, 46;
-  --tint-rgb: 207, 163, 163;
-  --deep-rgb: 135, 0, 5;
-  --soft-rgb: 199, 97, 99;
-  --ink: #202020;
+  --face-hi: #2f45ff;    /* primary button inner shadows */
+  --face-lo: rgba(200, 208, 255, 0.4);
+  --soft-hi: #8e9bff;    /* white button inner shadows */
+  --soft-lo: rgba(142, 155, 255, 0.25);
+  --blush: #c3cafb;      /* nav button base */
+  --mark: #3d4cd4;       /* background marks on the brand panels */
+  --brand-rgb: 36, 51, 194;
+  --tint-rgb: 163, 170, 220;
+  --deep-rgb: 10, 18, 110;
+  --soft-rgb: 93, 107, 224;
+  --ink: #161a33;
   --white: #fff;
 
   --display: 'Gabarito', 'Arial Black', system-ui, sans-serif;
@@ -36,97 +35,9 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Cobalt: electric blue, white text throughout */
-:root[data-palette='cobalt'] {
-  --red: #2433c2;
-  --rose: #5d6be0;
-  --coral: #5466f5;
-  --on-face: #fff;
-  --face-hi: #2f45ff;
-  --face-lo: rgba(200, 208, 255, 0.4);
-  --soft-hi: #8e9bff;
-  --soft-lo: rgba(142, 155, 255, 0.25);
-  --blush: #c3cafb;
-  --mark: #3d4cd4;
-  --brand-rgb: 36, 51, 194;
-  --tint-rgb: 163, 170, 220;
-  --deep-rgb: 10, 18, 110;
-  --soft-rgb: 93, 107, 224;
-  --ink: #161a33;
-}
 
-/* Pine: deep green with lime buttons (dark text on lime) */
-:root[data-palette='pine'] {
-  --red: #17533b;
-  --rose: #4b8a6c;
-  --coral: #b8ef4a;
-  --on-face: #0f2a1e;
-  --face-hi: #8fd11c;
-  --face-lo: rgba(240, 255, 200, 0.5);
-  --soft-hi: #9fd3b8;
-  --soft-lo: rgba(159, 211, 184, 0.3);
-  --blush: #b7dcc9;
-  --mark: #2a6b50;
-  --brand-rgb: 23, 83, 59;
-  --tint-rgb: 160, 200, 180;
-  --deep-rgb: 5, 40, 25;
-  --soft-rgb: 75, 138, 108;
-  --ink: #14201b;
-}
 
-/* Plum: deep violet with tangerine buttons (dark text on orange) */
-:root[data-palette='plum'] {
-  --red: #4b1f6f;
-  --rose: #8a5bb3;
-  --coral: #ff7a3d;
-  --on-face: #2a0f3d;
-  --face-hi: #ff5a0a;
-  --face-lo: rgba(255, 220, 200, 0.45);
-  --soft-hi: #c9a3eb;
-  --soft-lo: rgba(201, 163, 235, 0.3);
-  --blush: #dcc6ef;
-  --mark: #5e2f87;
-  --brand-rgb: 75, 31, 111;
-  --tint-rgb: 190, 165, 215;
-  --deep-rgb: 40, 10, 60;
-  --soft-rgb: 138, 91, 179;
-  --ink: #1e1426;
-}
 
-/* Palette switcher (only with ?palette in the URL) */
-.palettes {
-  position: fixed;
-  z-index: 90;
-  left: 16px;
-  bottom: 16px;
-  display: flex;
-  gap: 6px;
-  padding: 6px;
-  font: 600 13px/1 system-ui, sans-serif;
-  background: rgba(20, 20, 20, 0.86);
-  border-radius: 100px;
-  backdrop-filter: blur(8px);
-}
-
-.palettes a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px 8px 8px;
-  color: #fff;
-  border-radius: 100px;
-}
-
-.palettes a[aria-current] {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.palettes i {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--sw1) 50%, var(--sw2) 50%);
-}
 
 *,
 *::before,

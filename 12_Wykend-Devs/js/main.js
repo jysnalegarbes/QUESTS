@@ -335,32 +335,6 @@
     return intro;
   }
 
-  /* ---------- Palette switcher (?palette in the URL) ---------- */
-
-  function mountPalettes() {
-    if (!params.has('palette') || shot) return;
-    var current = root.getAttribute('data-palette') || 'red';
-    var list = [
-      ['red', 'Red', '#ab282e', '#ff7d7d'],
-      ['cobalt', 'Cobalt', '#2433c2', '#5466f5'],
-      ['pine', 'Pine', '#17533b', '#b8ef4a'],
-      ['plum', 'Plum', '#4b1f6f', '#ff7a3d'],
-    ];
-    var nav = document.createElement('nav');
-    nav.className = 'palettes';
-    nav.setAttribute('aria-label', 'Palette options');
-    list.forEach(function (p) {
-      var a = document.createElement('a');
-      var url = new URL(location.href);
-      url.searchParams.set('palette', p[0]);
-      a.href = url.pathname + url.search;
-      if (p[0] === current) a.setAttribute('aria-current', 'true');
-      a.innerHTML = '<i style="--sw1:' + p[2] + ';--sw2:' + p[3] + '"></i>' + p[1];
-      nav.appendChild(a);
-    });
-    document.body.appendChild(nav);
-  }
-
   function riseLines(el, vars) {
     var s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
     return gsap.from(s.lines, Object.assign({
@@ -453,7 +427,6 @@
     mountScroll();
     mountDeck();
     mountRail();
-    mountPalettes();
     if (animate) {
       intro();
       reveals();

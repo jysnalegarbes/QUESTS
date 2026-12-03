@@ -14,11 +14,6 @@
   <link rel="stylesheet" href="./css/style.css">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
-    // Palette options: ?palette=cobalt|pine|plum (none = the original red)
-    (function () {
-      var p = new URLSearchParams(location.search).get('palette');
-      if (p && /^(cobalt|pine|plum)$/.test(p)) document.documentElement.setAttribute('data-palette', p);
-    })();
     setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2500);
   </script>
 </head>
