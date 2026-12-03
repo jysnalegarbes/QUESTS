@@ -1,5 +1,5 @@
 /*
-  Alchemist demo — shared by every page.
+  Ferrum demo — shared by every page.
   Smooth scroll (Lenis), header (hide on scroll, burger menu, Sportswear mega
   menu), announcement bar, toast, the demo cart (saved in localStorage, so it
   carries across pages), product cards, add-to-bag with a fly-to-cart motion,
@@ -35,6 +35,27 @@
     hasGsap: hasGsap, animate: animate, lenis: null,
   };
 
+  /* ---------- Logo option switcher (?logo in the URL) ---------- */
+
+  if (params.has('logo') && !shot) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var current = root.getAttribute('data-logo') || '1';
+      var nav = document.createElement('nav');
+      nav.className = 'opts';
+      nav.setAttribute('aria-label', 'Logo options');
+      ['1', '2', '3'].forEach(function (n) {
+        var a = document.createElement('a');
+        var url = new URL(location.href);
+        url.searchParams.set('logo', n);
+        a.href = url.pathname + url.search;
+        a.textContent = 'Logo ' + n;
+        if (n === current) a.setAttribute('aria-current', 'true');
+        nav.appendChild(a);
+      });
+      document.body.appendChild(nav);
+    });
+  }
+
   /* ---------- Formatting ---------- */
 
   Site.money = function (n) {
@@ -60,7 +81,7 @@
 
   /* ---------- Cart (demo: lives in this browser only) ---------- */
 
-  var KEY = 'alchemist-demo-cart-v1';
+  var KEY = 'ferrum-demo-cart-v1';
   var memory = null; // fallback when storage is blocked
   function read() {
     try {

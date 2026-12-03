@@ -1,5 +1,5 @@
 /*
-  Alchemist homepage — the parts only the homepage has.
+  Ferrum homepage — the parts only the homepage has.
   Shared behaviour (smooth scroll, header, cart, toast, titles and fades)
   lives in site.js. The hero carousel uses the WebGL transition from
   hero-gl.js when it can, a crossfade if not.

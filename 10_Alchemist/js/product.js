@@ -33,7 +33,7 @@
   function copy(p) {
     if (p.cat === 'sportswear') {
       return {
-        feature: '<ul><li>Relaxed, oversized cut with a dropped shoulder.</li><li>Alchemist mark on the chest' + (p.type === 'tshirt' ? ', large print on the back.' : '.') + '</li><li>Made for training days and rest days alike.</li></ul>',
+        feature: '<ul><li>Relaxed, oversized cut with a dropped shoulder.</li><li>Ferrum mark on the chest' + (p.type === 'tshirt' ? ', large print on the back.' : '.') + '</li><li>Made for training days and rest days alike.</li></ul>',
         info: 'Sizes S to XXL. Not sure which one? Check the size guide. Colour: ' + esc(p.variant || '') + '.',
       };
     }
@@ -50,14 +50,14 @@
       };
     }
     return {
-      feature: 'Alchemist gear for the gym bag: built to be used daily.',
+      feature: 'Ferrum gear for the gym bag: built to be used daily.',
       info: 'One size. Wipe clean.',
     };
   }
 
   function render(p) {
     var cat = ALC.cats[p.cat];
-    document.title = p.name + ' — Alchemist (store design demo)';
+    document.title = p.name + ' — Ferrum (store design demo)';
     $('[data-pdp]').dataset.id = p.id;
     $('[data-pdp-crumbs]').innerHTML = '<img src="./assets/svg/home.svg" alt="" width="13" height="13">' +
       '<a href="index.html">Home</a> / <a href="shop.html?cat=' + p.cat + '">' + cat.label + '</a> / <span aria-current="page">' + esc(p.name) + '</span>';

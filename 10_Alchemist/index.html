@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alchemist — Supplements &amp; sportswear (homepage design demo)</title>
-  <meta name="description" content="Homepage design proposal for Alchemist, built as a live demo by Jayson Alegarbes. Not the brand's official store.">
+  <title>Ferrum — Supplements &amp; sportswear (homepage design demo)</title>
+  <meta name="description" content="Homepage design proposal for Ferrum, built as a live demo by Jayson Alegarbes. Ferrum is a fictional brand.">
   <!-- A portfolio demo, not the brand's store: keep it out of search results -->
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,8 @@
   <link rel="preload" as="image" href="./assets/img/hero-1.webp">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
+    // Logo options: ?logo=1|2|3 (none = 1)
+    (function () { var l = new URLSearchParams(location.search).get('logo'); if (l && /^[123]$/.test(l)) document.documentElement.setAttribute('data-logo', l); })();
     setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2500);
   </script>
 </head>
@@ -23,12 +25,34 @@
 <body data-home>
   <!-- @header -->
   <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Ferrum logo options (fill = currentColor). Text uses the page fonts. -->
+    <symbol id="fe-logo-1" viewBox="0 0 300 50">
+      <g transform="skewX(-14)">
+        <rect x="18" y="5" width="11" height="40"/>
+        <rect x="18" y="5" width="34" height="10"/>
+        <rect x="18" y="21" width="25" height="9"/>
+      </g>
+      <text x="62" y="41" font-family="'Saira', 'Archivo', sans-serif" font-style="italic" font-weight="900" font-size="42" letter-spacing="1">FERRUM</text>
+    </symbol>
+    <symbol id="fe-logo-2" viewBox="0 0 300 50">
+      <rect x="1.5" y="1.5" width="47" height="47" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="7" y="13" font-family="'Archivo', sans-serif" font-weight="700" font-size="8.5">26</text>
+      <text x="25" y="39" font-family="'Archivo', sans-serif" font-weight="900" font-size="25" text-anchor="middle">Fe</text>
+      <text x="62" y="38" font-family="'Archivo', sans-serif" font-weight="900" font-size="33" letter-spacing="7">FERRUM</text>
+    </symbol>
+    <symbol id="fe-logo-3" viewBox="0 0 300 50">
+      <text x="2" y="41" font-family="'Saira', 'Archivo', sans-serif" font-style="italic" font-weight="900" font-size="46" letter-spacing="0.5">FERRUM</text>
+      <polygon points="200,46 212,46 234,4 222,4"/>
+      <polygon points="220,46 228,46 250,4 242,4"/>
+    </symbol>
+  </svg>
 
   <!-- Header: top bar, Sportswear mega menu, announcements -->
   <header class="header" data-header>
     <div class="topbar">
-      <a class="topbar__logo" href="index.html" aria-label="Alchemist, home">
-        <img src="./assets/img/logo.webp" alt="" width="300" height="49">
+      <a class="topbar__logo" href="index.html" aria-label="Ferrum, home">
+        <svg class="logo-svg" viewBox="0 0 300 50" aria-hidden="true" focusable="false"><use class="logo-opt logo-opt--1" href="#fe-logo-1"/><use class="logo-opt logo-opt--2" href="#fe-logo-2"/><use class="logo-opt logo-opt--3" href="#fe-logo-3"/></svg>
       </a>
       <nav class="topbar__nav" aria-label="Shop">
         <ul>
@@ -96,7 +120,7 @@
       <button class="announce__arrow" type="button" aria-label="Previous announcement" data-announce-prev><img src="./assets/svg/chevron-left.svg" alt="" width="24" height="24"></button>
       <div class="announce__track" aria-live="polite">
         <p class="is-active" data-announce>Clearance Sale</p>
-        <p data-announce>Use code ALCHEMIST for an extra 30% off your first order</p>
+        <p data-announce>Use code FERRUM for an extra 30% off your first order</p>
         <p data-announce>Up to 60% off all brands</p>
       </div>
       <button class="announce__arrow" type="button" aria-label="Next announcement" data-announce-next><img src="./assets/svg/chevron-right.svg" alt="" width="24" height="24"></button>
@@ -122,17 +146,17 @@
     <section class="hero" id="top" aria-roledescription="carousel" aria-label="Featured">
       <div class="hero__slides" data-hero>
         <figure class="hero__slide is-active" data-slide>
-          <img class="hero__img hero__img--1" src="./assets/img/hero-1.webp" alt="Alchemist athletes in the brand's oversized tees" width="1920" height="1280">
+          <img class="hero__img hero__img--1" src="./assets/img/hero-1.webp" alt="Ferrum athletes in the brand's oversized tees" width="1920" height="1280">
         </figure>
         <figure class="hero__slide" data-slide>
-          <img class="hero__img hero__img--2" src="./assets/img/hero-2.webp" alt="Alchemist supplements and merch line-up" width="1920" height="1080" loading="lazy">
+          <img class="hero__img hero__img--2" src="./assets/img/hero-2.webp" alt="Ferrum supplements and merch line-up" width="1920" height="1080" loading="lazy">
         </figure>
         <canvas class="hero__gl" data-hero-gl aria-hidden="true"></canvas>
       </div>
       <div class="hero__shade" data-hero-shade></div>
       <div class="hero__copy" data-hero-copy>
         <h1 class="hero__title display" data-split-now>For the dreamers <br>and the doers</h1>
-        <p class="hero__sub">Shatter Your Limits with Alchemist</p>
+        <p class="hero__sub">Shatter Your Limits with Ferrum</p>
         <a class="btn btn--white hero__btn" href="#supplements" data-scroll>Shop now</a>
       </div>
       <button class="round-arrow round-arrow--left hero__prev" type="button" aria-label="Previous slide" data-hero-prev><img src="./assets/svg/arrow-left.svg" alt="" width="80" height="80"></button>
@@ -169,9 +193,9 @@
           <img class="promo__rule1" src="./assets/img/promo-rule1.webp" alt="" width="326" height="485">
           <span class="promo__vertical">Supplements</span>
         </a>
-        <button class="promo promo--code" type="button" data-copy="ALCHEMIST" data-stagger>
+        <button class="promo promo--code" type="button" data-copy="FERRUM" data-stagger>
           <span class="promo__label">Use Promo Code</span>
-          <span class="promo__code">ALCHEMIST</span>
+          <span class="promo__code">FERRUM</span>
           <span class="promo__note">Get Extra 30% off on 1st Order</span>
           <span class="promo__hint" aria-hidden="true">Click to copy</span>
         </button>
@@ -191,10 +215,10 @@
     </section>
 
     <!-- About -->
-    <section class="about" id="about" aria-label="About Alchemist">
+    <section class="about" id="about" aria-label="About Ferrum">
       <div class="about__top">
         <div class="about__copy">
-          <p class="about__text" data-fade>At Alchemist, we believe that fitness is more than just a lifestyle—it’s a commitment to becoming the best version of yourself. That’s why we provide high-quality, science-backed supplements designed to fuel your strength, endurance, and recovery.</p>
+          <p class="about__text" data-fade>At Ferrum, we believe that fitness is more than just a lifestyle—it’s a commitment to becoming the best version of yourself. That’s why we provide high-quality, science-backed supplements designed to fuel your strength, endurance, and recovery.</p>
           <button class="btn btn--white btn--wide" type="button" data-fade data-toast="The About page isn't part of this demo.">Learn more about us <img src="./assets/svg/chevrons-down.svg" alt="" width="24" height="24"></button>
         </div>
         <div class="accordion" data-accordion>
@@ -218,7 +242,7 @@
       </div>
       <div class="video" data-reveal-img>
         <img src="./assets/img/video-frame.webp" alt="" width="1078" height="560" loading="lazy">
-        <button class="video__play" type="button" aria-label="Play the Alchemist brand video" data-toast="The brand video isn't included in this demo.">
+        <button class="video__play" type="button" aria-label="Play the Ferrum brand video" data-toast="The brand video isn't included in this demo.">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
       </div>
@@ -231,27 +255,27 @@
       <div class="shelf" id="supplements">
         <div class="shelf__head"><h3>Supplements</h3><a class="view-all" href="shop.html?cat=supplements">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card data-id="a1-creatine"><a class="card__media" href="product.html?id=a1-creatine" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-1.webp" alt="A1 Creatine Monohydrate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-creatine">A1 Creatine Monohydrate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="a1-benchmark"><a class="card__media" href="product.html?id=a1-benchmark" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-2.webp" alt="A1 Benchmark Whey Protein Blend box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-benchmark">A1 Benchmark Whey</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="a1-mass"><a class="card__media" href="product.html?id=a1-mass" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-3.webp" alt="A1 Mass Gainer box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-mass">A1 Mass Gainer</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="a1-isolate"><a class="card__media" href="product.html?id=a1-isolate" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-4.webp" alt="A1 Whey Isolate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=a1-isolate">A1 Whey Isolate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="np-creatine"><a class="card__media" href="product.html?id=np-creatine" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-1.webp" alt="Northpeak Creatine Monohydrate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=np-creatine">Northpeak Creatine Monohydrate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="np-blend"><a class="card__media" href="product.html?id=np-blend" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-2.webp" alt="Northpeak Whey Protein Blend box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=np-blend">Northpeak Whey Blend</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="np-mass"><a class="card__media" href="product.html?id=np-mass" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-3.webp" alt="Northpeak Mass Gainer box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=np-mass">Northpeak Mass Gainer</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="np-isolate"><a class="card__media" href="product.html?id=np-isolate" tabindex="-1" aria-hidden="true"><img src="./assets/img/sup-4.webp" alt="Northpeak Whey Isolate box" width="817" height="817" loading="lazy"><span class="pill">Supplement</span></a><h4><a href="product.html?id=np-isolate">Northpeak Whey Isolate</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
 
       <div class="shelf" id="sportswear">
         <div class="shelf__head"><h3>Sportswear</h3><a class="view-all" href="shop.html?cat=sportswear">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card data-id="brave-red"><a class="card__media card__media--shirt" href="product.html?id=brave-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-red.webp" alt="Alchemist Brave Always tee in red, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-red">Alchemist T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price"><s>₱ 400.00</s> ₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="brave-green"><a class="card__media card__media--shirt" href="product.html?id=brave-green" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-green.webp" alt="Alchemist Brave Always tee in green, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-green">Alchemist T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="shorts-tan"><a class="card__media card__media--shorts" href="product.html?id=shorts-tan" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-1.webp" alt="Alchemist Dri Fit shorts in tan" width="550" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-tan">Alchemist Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="shorts-blush"><a class="card__media card__media--shorts" href="product.html?id=shorts-blush" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-2.webp" alt="Alchemist Dri Fit shorts in blush pink" width="548" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-blush">Alchemist Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="brave-red"><a class="card__media card__media--shirt" href="product.html?id=brave-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-red.webp" alt="Ferrum Brave Always tee in red, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-red">Ferrum T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price"><s>₱ 400.00</s> ₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="brave-green"><a class="card__media card__media--shirt" href="product.html?id=brave-green" tabindex="-1" aria-hidden="true"><img src="./assets/img/shirt-green.webp" alt="Ferrum Brave Always tee in green, front and back" width="738" height="382" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=brave-green">Ferrum T-Shirt Brave Always</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shorts-tan"><a class="card__media card__media--shorts" href="product.html?id=shorts-tan" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-1.webp" alt="Ferrum Dri Fit shorts in tan" width="550" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-tan">Ferrum Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shorts-blush"><a class="card__media card__media--shorts" href="product.html?id=shorts-blush" tabindex="-1" aria-hidden="true"><img src="./assets/img/shorts-2.webp" alt="Ferrum Dri Fit shorts in blush pink" width="548" height="432" loading="lazy"><span class="pill">Sportswear</span></a><h4><a href="product.html?id=shorts-blush">Ferrum Dri Fit Short</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
     </section>
 
     <!-- Promo banner -->
-    <section class="banner" aria-label="New: Alchemist trucker hat">
-      <img class="banner__right" src="./assets/img/promo-bg.webp" alt="Transform your world: the new Alchemist trucker hat" width="1600" height="800" loading="lazy" data-parallax-img>
+    <section class="banner" aria-label="New: Ferrum trucker hat">
+      <img class="banner__right" src="./assets/img/promo-bg.webp" alt="Transform your world: the new Ferrum trucker hat" width="1600" height="800" loading="lazy" data-parallax-img>
       <img class="banner__left" src="./assets/img/promo-left.webp" alt="" width="720" height="960" loading="lazy">
       <span class="banner__fade" aria-hidden="true"></span>
       <a class="btn btn--white banner__btn" href="#accessories" data-scroll>Shop now</a>
@@ -262,10 +286,10 @@
       <div class="shelf" id="accessories">
         <div class="shelf__head"><h3>Accessories</h3><a class="view-all" href="shop.html?cat=accessories">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
         <ul class="grid">
-          <li class="card" data-card data-id="trucker-hat"><a class="card__media card__media--hat" href="product.html?id=trucker-hat" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-1.webp" alt="Alchemist trucker hat in charcoal" width="708" height="430" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=trucker-hat">Alchemist Trucker Hat</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="shaker-gold"><a class="card__media card__media--tall" href="product.html?id=shaker-gold" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-2.webp" alt="A1 Protein shaker with a gold lid" width="306" height="738" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-gold">A1 Protein Shaker, Gold</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="shaker-red"><a class="card__media card__media--tall" href="product.html?id=shaker-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-3.webp" alt="A1 Protein shaker with a red lid" width="300" height="736" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-red">A1 Protein Shaker, Red</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
-          <li class="card" data-card data-id="alchemist-shaker"><a class="card__media card__media--tall" href="product.html?id=alchemist-shaker" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-4.webp" alt="Black Alchemist shaker with a pink lid" width="276" height="700" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=alchemist-shaker">Alchemist Shaker</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="trucker-hat"><a class="card__media card__media--hat" href="product.html?id=trucker-hat" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-1.webp" alt="Ferrum trucker hat in charcoal" width="708" height="430" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=trucker-hat">Ferrum Trucker Hat</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shaker-gold"><a class="card__media card__media--tall" href="product.html?id=shaker-gold" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-2.webp" alt="Northpeak shaker with a gold lid" width="306" height="738" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-gold">Northpeak Shaker, Gold</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="shaker-red"><a class="card__media card__media--tall" href="product.html?id=shaker-red" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-3.webp" alt="Northpeak shaker with a red lid" width="300" height="736" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=shaker-red">Northpeak Shaker, Red</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
+          <li class="card" data-card data-id="ferrum-shaker"><a class="card__media card__media--tall" href="product.html?id=ferrum-shaker" tabindex="-1" aria-hidden="true"><img src="./assets/img/acc-4.webp" alt="Black Ferrum shaker with a pink lid" width="276" height="700" loading="lazy"><span class="pill">Accessory</span></a><h4><a href="product.html?id=ferrum-shaker">Ferrum Shaker</a></h4><p class="card__meta"><span class="rating"><img src="./assets/svg/star.svg" alt="" width="20" height="20">4.4 (Reviews)</span><span class="price">₱ 320.00</span></p><div class="card__btns"><button class="btn-bag" type="button" data-add>Add to bag</button><button class="btn-buy" type="button" data-buy>Buy now</button></div></li>
         </ul>
       </div>
     </section>
@@ -275,10 +299,10 @@
       <h2 class="section-title display" id="bundles-title" data-split>Bundles</h2>
       <div class="shelf__head bundles__head"><h3>Special offers</h3><a class="view-all" href="shop.html?cat=bundles">View All <img src="./assets/svg/arrow-small.svg" alt="" width="18" height="7"></a></div>
       <ul class="bundles__grid">
-        <li data-bundle><img src="./assets/img/bundle-1.webp" alt="Protein whey bundle with a free Alchemist shaker" width="960" height="960" loading="lazy"></li>
+        <li data-bundle><img src="./assets/img/bundle-1.webp" alt="Protein whey bundle with a free Ferrum shaker" width="960" height="960" loading="lazy"></li>
         <li data-bundle><img src="./assets/img/bundle-2.webp" alt="Bundle deals: whey, creatine and pre-workout" width="960" height="960" loading="lazy"></li>
         <li data-bundle><img src="./assets/img/bundle-3.webp" alt="Pre-workout and creatine bundle with a free shaker" width="960" height="960" loading="lazy"></li>
-        <li data-bundle><img src="./assets/img/bundle-4.webp" alt="Insane Labz whey bundle with a free shaker" width="960" height="960" loading="lazy"></li>
+        <li data-bundle><img src="./assets/img/bundle-4.webp" alt="Voltra whey bundle with a free shaker" width="960" height="960" loading="lazy"></li>
       </ul>
     </section>
 
@@ -298,13 +322,13 @@
     <section class="partners" id="partners" aria-labelledby="partners-title">
       <h2 class="section-title display" id="partners-title" data-split>Our Partners</h2>
       <ul class="partners__row">
-        <li data-stagger><img src="./assets/img/partner-1.webp" alt="AMS Fitness and Gym" width="219" height="219" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-2.webp" alt="24 Fit Camp" width="364" height="226" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-3.webp" alt="Kenko Fitness Center" width="362" height="226" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-4.webp" alt="RCG Fitness Gym" width="227" height="227" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-5.webp" alt="Elorde Davao" width="228" height="226" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-6.webp" alt="KZA Fitness Gym" width="326" height="218" loading="lazy"></li>
-        <li data-stagger><img src="./assets/img/partner-7.webp" alt="WeFit Fitness Gym" width="226" height="226" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-1.webp" alt="Forge District Gym" width="219" height="219" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-2.webp" alt="Pulse 24 Fitness" width="364" height="226" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-3.webp" alt="Northline Fitness Center" width="362" height="226" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-4.webp" alt="Ironbark Strength Club" width="227" height="227" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-5.webp" alt="Bayside Boxing" width="228" height="226" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-6.webp" alt="Kettle &amp; Co. Gym" width="326" height="218" loading="lazy"></li>
+        <li data-stagger><img src="./assets/img/partner-7.webp" alt="Summit Athletics" width="226" height="226" loading="lazy"></li>
       </ul>
     </section>
 
@@ -318,9 +342,9 @@
       </div>
       <div class="blog__viewport" data-blog>
         <ul class="blog__track" data-blog-track>
-          <li class="post"><div class="post__img"><img src="./assets/img/blog-1.webp" alt="Alchemist team at the WeFit gym stall" width="800" height="1067" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>GYM Partner: Alchemist X WeFit</h3></li>
-          <li class="post"><div class="post__img"><img src="./assets/img/blog-2.webp" alt="Shelves of Rule 1 and MuscleTech tubs at an Alchemist booth" width="800" height="1376" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>International and local supplement brands available at Alchemist Supplements</h3></li>
-          <li class="post"><div class="post__img"><img src="./assets/img/blog-3.webp" alt="Runners at the Alchemist booth during the SPMC Fun Run" width="800" height="1067" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>SPMC Fun Run 2024</h3></li>
+          <li class="post"><div class="post__img"><img src="./assets/img/blog-1.webp" alt="Ferrum team at the Pulse 24 gym stall" width="800" height="1067" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>GYM Partner: Ferrum × Pulse 24</h3></li>
+          <li class="post"><div class="post__img"><img src="./assets/img/blog-2.webp" alt="Shelves of whey tubs at a Ferrum booth" width="800" height="1376" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>International and local supplement brands available at Ferrum Supplements</h3></li>
+          <li class="post"><div class="post__img"><img src="./assets/img/blog-3.webp" alt="Runners at the Ferrum booth during the city fun run" width="800" height="1067" loading="lazy"></div><time datetime="2024-02-21">21 February 2024</time><h3>Ferrum City Fun Run 2024</h3></li>
         </ul>
       </div>
       <button class="round-arrow round-arrow--left blog__prev" type="button" aria-label="Previous posts" data-blog-prev><img src="./assets/svg/arrow-left.svg" alt="" width="80" height="80"></button>
@@ -332,7 +356,7 @@
   <!-- Footer -->
   <footer class="footer">
     <span class="footer__pattern" aria-hidden="true"></span>
-    <img class="footer__logo" src="./assets/img/footer-logo.webp" alt="Alchemist" width="546" height="87" loading="lazy">
+    <svg class="logo-svg footer__logo" viewBox="0 0 300 50" role="img" aria-label="Ferrum"><use class="logo-opt logo-opt--1" href="#fe-logo-1"/><use class="logo-opt logo-opt--2" href="#fe-logo-2"/><use class="logo-opt logo-opt--3" href="#fe-logo-3"/></svg>
     <div class="footer__cols" data-stagger-group>
       <div class="footer__col" data-stagger>
         <h2>Partnerships</h2>
@@ -383,7 +407,7 @@
       </ul>
       <p>© 2025 All Rights Reserved</p>
     </div>
-    <p class="footer__demo">Store design by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. This is not the official Alchemist store: nothing can be bought here, and the bag is saved only in your browser.</p>
+    <p class="footer__demo">Store design by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. Ferrum is a fictional brand: nothing can be bought here, and the bag is saved only in your browser.</p>
   </footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast-el></div>

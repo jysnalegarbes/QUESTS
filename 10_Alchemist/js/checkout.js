@@ -1,5 +1,5 @@
 /*
-  Checkout page. Billing form with inline validation, the ALCHEMIST promo
+  Checkout page. Billing form with inline validation, the FERRUM promo
   code from the homepage (30% off), payment choice, and a confirmation
   screen. Nothing is sent anywhere: "placing" the order only clears the
   demo cart in this browser.
@@ -13,7 +13,7 @@
   var esc = Site.esc;
 
   var SHIPPING = 100;
-  var CODE = 'ALCHEMIST';
+  var CODE = 'FERRUM';
   var view = $('[data-checkout-view]');
   var discount = 0;
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Alchemist (store design demo)</title>
-  <meta name="description" content="Contact page of the Alchemist store design, built as a live demo by Jayson Alegarbes. Not the brand's official store.">
+  <title>Contact — Ferrum (store design demo)</title>
+  <meta name="description" content="Contact page of the Ferrum store design, built as a live demo by Jayson Alegarbes. Ferrum is a fictional brand.">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="./css/store.css">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
+    // Logo options: ?logo=1|2|3 (none = 1)
+    (function () { var l = new URLSearchParams(location.search).get('logo'); if (l && /^[123]$/.test(l)) document.documentElement.setAttribute('data-logo', l); })();
     setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2500);
   </script>
 </head>
@@ -21,12 +23,34 @@
 <body class="inner" data-page="contact">
   <!-- @header -->
   <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Ferrum logo options (fill = currentColor). Text uses the page fonts. -->
+    <symbol id="fe-logo-1" viewBox="0 0 300 50">
+      <g transform="skewX(-14)">
+        <rect x="18" y="5" width="11" height="40"/>
+        <rect x="18" y="5" width="34" height="10"/>
+        <rect x="18" y="21" width="25" height="9"/>
+      </g>
+      <text x="62" y="41" font-family="'Saira', 'Archivo', sans-serif" font-style="italic" font-weight="900" font-size="42" letter-spacing="1">FERRUM</text>
+    </symbol>
+    <symbol id="fe-logo-2" viewBox="0 0 300 50">
+      <rect x="1.5" y="1.5" width="47" height="47" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="7" y="13" font-family="'Archivo', sans-serif" font-weight="700" font-size="8.5">26</text>
+      <text x="25" y="39" font-family="'Archivo', sans-serif" font-weight="900" font-size="25" text-anchor="middle">Fe</text>
+      <text x="62" y="38" font-family="'Archivo', sans-serif" font-weight="900" font-size="33" letter-spacing="7">FERRUM</text>
+    </symbol>
+    <symbol id="fe-logo-3" viewBox="0 0 300 50">
+      <text x="2" y="41" font-family="'Saira', 'Archivo', sans-serif" font-style="italic" font-weight="900" font-size="46" letter-spacing="0.5">FERRUM</text>
+      <polygon points="200,46 212,46 234,4 222,4"/>
+      <polygon points="220,46 228,46 250,4 242,4"/>
+    </symbol>
+  </svg>
 
   <!-- Header: top bar, Sportswear mega menu, announcements -->
   <header class="header" data-header>
     <div class="topbar">
-      <a class="topbar__logo" href="index.html" aria-label="Alchemist, home">
-        <img src="./assets/img/logo.webp" alt="" width="300" height="49">
+      <a class="topbar__logo" href="index.html" aria-label="Ferrum, home">
+        <svg class="logo-svg" viewBox="0 0 300 50" aria-hidden="true" focusable="false"><use class="logo-opt logo-opt--1" href="#fe-logo-1"/><use class="logo-opt logo-opt--2" href="#fe-logo-2"/><use class="logo-opt logo-opt--3" href="#fe-logo-3"/></svg>
       </a>
       <nav class="topbar__nav" aria-label="Shop">
         <ul>
@@ -94,7 +118,7 @@
       <button class="announce__arrow" type="button" aria-label="Previous announcement" data-announce-prev><img src="./assets/svg/chevron-left.svg" alt="" width="24" height="24"></button>
       <div class="announce__track" aria-live="polite">
         <p class="is-active" data-announce>Clearance Sale</p>
-        <p data-announce>Use code ALCHEMIST for an extra 30% off your first order</p>
+        <p data-announce>Use code FERRUM for an extra 30% off your first order</p>
         <p data-announce>Up to 60% off all brands</p>
       </div>
       <button class="announce__arrow" type="button" aria-label="Next announcement" data-announce-next><img src="./assets/svg/chevron-right.svg" alt="" width="24" height="24"></button>
@@ -173,8 +197,8 @@
       <div class="contact__side" data-stagger-group>
         <div class="contact__info contact__about" data-stagger>
           <h2 class="label-head label-head--xl">Information about us</h2>
-          <p>At <strong>Alchemist</strong>, we are dedicated to empowering your fitness journey with premium-quality supplements trusted by professionals. Based in Davao City, we pride ourselves on making fitness essentials accessible with affordable prices, fast delivery, and flexible payment options.</p>
-          <p>Whether you're building strength, improving endurance, or enhancing recovery, Alchemist Supplements is here to support your goals—delivered conveniently to your doorstep.</p>
+          <p>At <strong>Ferrum</strong>, we are dedicated to empowering your fitness journey with premium-quality supplements trusted by professionals. Based in Davao City, we pride ourselves on making fitness essentials accessible with affordable prices, fast delivery, and flexible payment options.</p>
+          <p>Whether you're building strength, improving endurance, or enhancing recovery, Ferrum Supplements is here to support your goals—delivered conveniently to your doorstep.</p>
         </div>
         <div class="contact__info" data-stagger>
           <h2 class="label-head label-head--xl">Our contact details</h2>
@@ -201,7 +225,7 @@
   <!-- Footer -->
   <footer class="footer">
     <span class="footer__pattern" aria-hidden="true"></span>
-    <img class="footer__logo" src="./assets/img/footer-logo.webp" alt="Alchemist" width="546" height="87" loading="lazy">
+    <svg class="logo-svg footer__logo" viewBox="0 0 300 50" role="img" aria-label="Ferrum"><use class="logo-opt logo-opt--1" href="#fe-logo-1"/><use class="logo-opt logo-opt--2" href="#fe-logo-2"/><use class="logo-opt logo-opt--3" href="#fe-logo-3"/></svg>
     <div class="footer__cols" data-stagger-group>
       <div class="footer__col" data-stagger>
         <h2>Partnerships</h2>
@@ -252,7 +276,7 @@
       </ul>
       <p>© 2025 All Rights Reserved</p>
     </div>
-    <p class="footer__demo">Store design by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. This is not the official Alchemist store: nothing can be bought here, and the bag is saved only in your browser.</p>
+    <p class="footer__demo">Store design by <a href="https://jysnalegarbes.github.io/work/alchemist/" target="_top">Jayson Alegarbes</a>, built as a live demo. Ferrum is a fictional brand: nothing can be bought here, and the bag is saved only in your browser.</p>
   </footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast-el></div>
