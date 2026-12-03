@@ -1,5 +1,7 @@
 # Photo credits
 
+Casa Sole Espresso & Cucina is a fictional brand (formerly a redesign concept for a real café, renamed 2026-12-04). The logo is drawn in SVG in index.html (three options, ?logo=1|2|3); assets/img/logo-white.webp is the old logo and is no longer used.
+
 Stock photos from Pixabay (Pixabay Content License: free for commercial use, no attribution required). Downloaded via the Pixabay API at 1280px on 2026-11-28.
 The pasta photo (dish-pasta) is from the original Figma design (Freepik, premium licence).
 

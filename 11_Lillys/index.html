@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lilly’s — Espresso &amp; Cucina, Rhodes (homepage design demo)</title>
-  <meta name="description" content="Homepage redesign concept for Lilly’s Espresso & Cucina in Rhodes, built as a live demo by Jayson Alegarbes. Not the restaurant’s official website.">
+  <title>Casa Sole — Espresso &amp; Cucina (homepage design demo)</title>
+  <meta name="description" content="Homepage concept for Casa Sole Espresso & Cucina, a fictional waterfront café and restaurant, built as a live demo by Jayson Alegarbes.">
   <!-- A portfolio demo, not the restaurant's site: keep it out of search results -->
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +15,45 @@
   <link rel="preload" as="image" href="./assets/img/hero.webp">
   <script>
     document.documentElement.classList.replace('no-js', 'js');
+    // Logo options: ?logo=1|2|3 (none = 1)
+    (function () {
+      var l = new URLSearchParams(location.search).get('logo');
+      if (l && /^[123]$/.test(l)) document.documentElement.setAttribute('data-logo', l);
+    })();
     setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 2500);
   </script>
 </head>
 
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- Casa Sole logo options (white, for the round badge). Text uses the page fonts. -->
+    <symbol id="cs-logo-1" viewBox="0 0 100 100">
+      <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M37 47a13 13 0 0 1 26 0"/>
+        <line x1="50" y1="27" x2="50" y2="22" transform="rotate(-80 50 47)"/><line x1="50" y1="27" x2="50" y2="21" transform="rotate(-60 50 47)"/><line x1="50" y1="27" x2="50" y2="22" transform="rotate(-40 50 47)"/><line x1="50" y1="27" x2="50" y2="21" transform="rotate(-20 50 47)"/><line x1="50" y1="27" x2="50" y2="22" transform="rotate(0 50 47)"/><line x1="50" y1="27" x2="50" y2="21" transform="rotate(20 50 47)"/><line x1="50" y1="27" x2="50" y2="22" transform="rotate(40 50 47)"/><line x1="50" y1="27" x2="50" y2="21" transform="rotate(60 50 47)"/><line x1="50" y1="27" x2="50" y2="22" transform="rotate(80 50 47)"/>
+        <path d="M30 52c3.3-2.4 6.7-2.4 10 0s6.7 2.4 10 0 6.7-2.4 10 0 6.7 2.4 10 0" stroke-width="1.8"/>
+      </g>
+      <text x="50" y="70" fill="#fff" text-anchor="middle" font-family="'PT Serif', Georgia, serif" font-weight="700" font-size="12.5" letter-spacing="1.6">CASA SOLE</text>
+      <text x="50" y="79" fill="#fff" text-anchor="middle" font-family="'Open Sans', sans-serif" font-weight="500" font-size="4.6" letter-spacing="1.6">ESPRESSO · CUCINA</text>
+    </symbol>
+    <symbol id="cs-logo-2" viewBox="0 0 100 100">
+      <text x="44" y="47" fill="#fff" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="38">Casa</text>
+      <text x="56" y="79" fill="#fff" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="42">Sole</text>
+      <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="76" cy="27" r="4.2" fill="#fff" stroke="none"/>
+        <path d="M76 18.5v-3M84.5 27h3M82 21l2.1-2.1M82 33l2.1 2.1M70 21l-2.1-2.1"/>
+      </g>
+    </symbol>
+    <symbol id="cs-logo-3" viewBox="0 0 100 100">
+      <defs><path id="cs-ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs>
+      <text fill="#fff" font-family="'Open Sans', sans-serif" font-weight="700" font-size="6.6" letter-spacing="2.2">
+        <textPath href="#cs-ring" startOffset="0" textLength="234" lengthAdjust="spacing">CASA SOLE · ESPRESSO &amp; CUCINA ·</textPath>
+      </text>
+      <circle cx="50" cy="50" r="10" fill="#fff"/>
+      <g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><line x1="50" y1="36" x2="50" y2="32" transform="rotate(0 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(30 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(60 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(90 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(120 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(150 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(180 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(210 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(240 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(270 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(300 50 50)"/><line x1="50" y1="36" x2="50" y2="32" transform="rotate(330 50 50)"/></g>
+      <text x="50" y="53.6" fill="#1b1a18" text-anchor="middle" font-family="'PT Serif', Georgia, serif" font-weight="700" font-size="10">CS</text>
+    </symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="header" data-header>
@@ -40,8 +74,8 @@
       </ul>
     </nav>
 
-    <a class="badge header__logo" href="#top" aria-label="Lilly’s, back to top">
-      <img src="./assets/img/logo-white.webp" alt="" width="480" height="480">
+    <a class="badge header__logo" href="#top" aria-label="Casa Sole, back to top">
+      <svg class="badge__logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use class="logo-opt logo-opt--1" href="#cs-logo-1"/><use class="logo-opt logo-opt--2" href="#cs-logo-2"/><use class="logo-opt logo-opt--3" href="#cs-logo-3"/></svg>
     </a>
 
     <a class="btn btn--ghost header__cta" href="#order" data-magnetic>Make an order</a>
@@ -71,7 +105,7 @@
       </div>
       <div class="hero__shade"></div>
       <h1 class="hero__title" data-hero-title>
-        A waterfront destination in Rhodes,<br class="d"> serving fresh coffee,<br> Italian-inspired dishes,<br> and memorable dining experiences.
+        A waterfront destination on Seabrook Wharf,<br class="d"> serving fresh coffee,<br> Italian-inspired dishes,<br> and memorable dining experiences.
       </h1>
       <a class="scroll-cue" href="#day" aria-label="Scroll to the next section" data-scroll-cue>
         <svg viewBox="0 0 227 227" aria-hidden="true">
@@ -217,11 +251,11 @@
       </figure>
       <div class="story__copy">
         <p class="script script--lg" data-script>Our Story</p>
-        <h2 class="h2" data-rise>Serving Rhodes Since 2006</h2>
+        <h2 class="h2" data-rise>Serving Seabrook Since 2006</h2>
         <div class="story__body" data-lines>
-          <p>For almost two decades, Lilly’s has been a gathering place for locals, families, and friends.</p>
+          <p>For almost two decades, Casa Sole has been a gathering place for locals, families, and friends.</p>
           <p>By day, we serve fresh coffee and relaxed meals by the water.</p>
-          <p>By night, Lilly’s transforms into an Italian-inspired dining destination where good food, wine, and conversation come together.</p>
+          <p>By night, Casa Sole transforms into an Italian-inspired dining destination where good food, wine, and conversation come together.</p>
           <p>From breakfast to dinner, we welcome guests seven days a week.</p>
         </div>
         <a class="text-link" href="#story" data-toast="The full story page isn’t part of this demo.">Read our story</a>
@@ -238,8 +272,8 @@
       </figure>
       <div class="order__copy">
         <p class="script script--lg" data-script>Order</p>
-        <h2 class="h2" data-rise>Enjoy Lilly’s Wherever You Are</h2>
-        <p class="order__text" data-rise>Fresh coffee, Italian-inspired dishes, and your favourites delivered across Rhodes and surrounding areas.</p>
+        <h2 class="h2" data-rise>Enjoy Casa Sole Wherever You Are</h2>
+        <p class="order__text" data-rise>Fresh coffee, Italian-inspired dishes, and your favourites delivered across Seabrook and surrounding areas.</p>
         <div class="order__btns" data-lines>
           <a class="btn btn--fill" href="#apps" data-magnetic>Order delivery</a>
           <a class="btn btn--line" href="tel:+61200000000" data-magnetic data-toast="Demo: the pickup number is a placeholder.">Call for pickup</a>
@@ -256,8 +290,8 @@
   <!-- 9. Footer -->
   <footer class="footer" id="footer">
     <div class="footer__brand">
-      <a class="badge badge--lg" href="#top" aria-label="Lilly’s, back to top" data-footer-badge>
-        <img src="./assets/img/logo-white.webp" alt="" width="480" height="480" loading="lazy">
+      <a class="badge badge--lg" href="#top" aria-label="Casa Sole, back to top" data-footer-badge>
+        <svg class="badge__logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use class="logo-opt logo-opt--1" href="#cs-logo-1"/><use class="logo-opt logo-opt--2" href="#cs-logo-2"/><use class="logo-opt logo-opt--3" href="#cs-logo-3"/></svg>
       </a>
       <p class="footer__tag" data-rise>Espresso &amp; Cucina</p>
     </div>
@@ -275,8 +309,8 @@
       <div class="fcol">
         <h2 class="fcol__title">Visit</h2>
         <ul>
-          <li>Rhodes, NSW 2138</li>
-          <!-- Placeholders: the demo doesn't publish the restaurant's real details -->
+          <li>Seabrook Wharf</li>
+          <!-- Placeholders: Casa Sole is fictional -->
           <li><a href="tel:+61200000000">+61 2 0000 0000</a></li>
           <li><a href="mailto:hello@example.com">hello@example.com</a></li>
         </ul>
@@ -296,7 +330,7 @@
         </ul>
       </nav>
     </div>
-    <p class="footer__note">Design concept by Jayson Alegarbes. Not the official Lilly’s website.</p>
+    <p class="footer__note">Casa Sole is a fictional brand. Design concept by Jayson Alegarbes.</p>
   </footer>
 
   <div class="toast" role="status" aria-live="polite" data-toast-el></div>
