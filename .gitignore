@@ -3,3 +3,6 @@
 
 # Private: content channel plans (never push)
 09_Content-Channel/
+
+# Private: board minutes, decisions, finances (never push)
+00_HQ/
