@@ -24,7 +24,7 @@
         { src: 'pdp-main', alt: 'T-Shirt Brave Always in red, front and back' },
         { src: 'pdp-red', alt: 'Red Brave Always tee on the printed product card' },
         { src: 'pdp-model-1', alt: 'Model wearing the red tee, front' },
-        { src: 'pdp-model-2', alt: 'Model wearing the red tee, back print' },
+        { src: 'pdp-model-2', alt: 'Model wearing the red tee, back view' },
         { src: 'pdp-model-3', alt: 'Model wearing the red tee, arms crossed' },
       ],
       colors: [

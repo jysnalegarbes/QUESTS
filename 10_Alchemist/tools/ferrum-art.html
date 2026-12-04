@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  Ferrum demo: composed product art (source for many assets/img/*.webp).
+  Each .ab artboard = one output file (data-out), at the slot's exact pixel size.
+  data-alpha = rendered on a transparent background (cut-outs).
+
+  Inputs (local only, gitignored): ../assets/raw/gen/cut/*.png (cut-outs made with
+  u2netp from the ChatGPT images) and ../assets/raw/gen/src/*.png (the photos).
+  Garments: one white base garment, recoloured here. Stack per garment:
+  flat colour masked to the garment -> print -> the white garment on top with
+  multiply (so colour and print both take the fabric's shading).
+
+  Render: serve 10_Alchemist (python -m http.server 4414), open /tools/ferrum-art.html,
+  screenshot every .ab (transparent background), convert to webp.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ferrum art</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Saira:ital,wght@1,900&display=block">
+<style>
+  :root { --cut: url(../assets/raw/gen/cut/); }
+  body { margin: 0; padding: 20px; background: transparent; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; font-family: 'Archivo', sans-serif; }
+  .ab { position: relative; overflow: hidden; flex: none; }
+  .ab > * { position: absolute; }
+  .white { background: #fff; }
+  .sai { font-family: 'Saira', sans-serif; font-style: italic; font-weight: 900; line-height: .9; }
+  img.p { position: absolute; object-fit: contain; }
+  svg.word, svg.fm { display: block; }
+
+  /* ---- garments ---- */
+  .g { position: absolute; isolation: isolate; container-type: inline-size; }
+  .g > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .g__fill { background: var(--c); -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+  .g__shade { mix-blend-mode: multiply; filter: contrast(1.12) brightness(1.04); }
+  .tee-f { aspect-ratio: 1182 / 979; --m: url(../assets/raw/gen/cut/tee-front.png); }
+  .tee-b { aspect-ratio: 1183 / 988; --m: url(../assets/raw/gen/cut/tee-back.png); }
+  .sho { aspect-ratio: 1046 / 801; --m: url(../assets/raw/gen/cut/shorts.png); }
+  .pr { position: absolute; color: var(--p); inset: auto; width: auto; height: auto; }
+  .pr-chest { left: 61%; top: 21%; width: 6.5%; }
+  .pr-back { left: 0; right: 0; top: 19%; text-align: center; }
+  .pr-back b { display: block; font-family: 'Saira', sans-serif; font-style: italic; font-weight: 900; font-size: 13.5cqw; line-height: .86; letter-spacing: -.02em; }
+  .pr-back i { display: block; margin: 2.2cqw auto 0; width: 44%; font: 600 1.55cqw/1.35 'Archivo', sans-serif; font-stretch: 70%; font-style: normal; letter-spacing: .12em; opacity: .85; }
+  .pr-back svg { width: 6cqw; margin: 2.2cqw auto 0; }
+  .pr-hem { left: 59%; bottom: 9%; width: 5%; opacity: .8; }
+  .pr-leg { left: 15%; bottom: 17%; width: 6%; }
+
+  /* ---- bundles ---- */
+  .bundle { background: radial-gradient(70% 60% at 50% 52%, #4a4a4a 0%, #262626 55%, #141414 100%); color: #fff; }
+  .bundle .burst { inset: 0; background: repeating-conic-gradient(from 0deg at 50% 55%, rgba(255,255,255,.07) 0 2deg, transparent 2deg 9deg); -webkit-mask: radial-gradient(closest-side at 50% 55%, #000 30%, transparent 100%); mask: radial-gradient(closest-side at 50% 55%, #000 30%, transparent 100%); }
+  .bundle .fm { left: 40px; top: 36px; width: 54px; fill: #fff; }
+  .bundle h2 { margin: 0; left: 0; right: 0; top: 40px; text-align: center; font-size: 132px; letter-spacing: .04em; }
+  .bundle h2 small { display: block; font-size: 84px; margin-top: 6px; letter-spacing: .1em; }
+  .bundle .price { left: 50%; top: 742px; transform: translateX(-50%); padding: 10px 34px 8px; border-radius: 40px; background: #f2e3c4; color: #1b1b1b; font-size: 52px; white-space: nowrap; }
+  .bundle .price s { font-size: 30px; color: #7a6a4a; margin-right: 12px; }
+  .bundle .cap { left: 40px; right: 40px; top: 832px; text-align: center; font: 800 19px/1.35 'Archivo', sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+  .bundle .foot { left: 0; right: 0; bottom: 0; height: 72px; background: #fff; color: #111; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; box-sizing: border-box; font: 800 20px 'Archivo', sans-serif; }
+  .bundle .foot svg { width: 190px; fill: #111; }
+  .shadow { filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="fm" viewBox="6 4 46 42"><g transform="skewX(-14)"><rect x="18" y="5" width="11" height="40"/><rect x="18" y="5" width="34" height="10"/><rect x="18" y="21" width="25" height="9"/></g></symbol>
+  </defs>
+</svg>
+<div id="sprite" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+
+<template id="tpl-tee-pair">
+  <!-- slots: --c colour, --p print colour -->
+  <div class="g tee-b" data-pos="back">
+    <div class="g__fill"></div>
+    <div class="pr pr-back"><b>BRAVE<br>ALWAYS</b><i>FACE CHALLENGES HEAD-ON WITH COURAGE, STRENGTH AND UNWAVERING DETERMINATION</i><svg viewBox="6 4 46 42" fill="currentColor"><use href="#fm"/></svg></div>
+    <img class="g__shade" src="../assets/raw/gen/cut/tee-back.png" alt="">
+  </div>
+  <div class="g tee-f" data-pos="front">
+    <div class="g__fill"></div>
+    <svg class="pr pr-chest" viewBox="6 4 46 42" fill="currentColor"><use href="#fm"/></svg>
+    <svg class="pr pr-hem" viewBox="0 0 179 50" fill="currentColor"><use href="#fe-word"/></svg>
+    <img class="g__shade" src="../assets/raw/gen/cut/tee-front.png" alt="">
+  </div>
+</template>
+
+<template id="tpl-shorts-pair">
+  <div class="g sho" data-pos="back">
+    <div class="g__fill"></div>
+    <img class="g__shade" src="../assets/raw/gen/cut/shorts.png" alt="">
+  </div>
+  <div class="g sho" data-pos="front">
+    <div class="g__fill"></div>
+    <svg class="pr pr-leg" viewBox="6 4 46 42" fill="currentColor"><use href="#fm"/></svg>
+    <img class="g__shade" src="../assets/raw/gen/cut/shorts.png" alt="">
+  </div>
+</template>
+
+<main id="boards"></main>
+
+<script>
+// ---------- data ----------
+const TEES = {
+  red:    ['#d42a22', '#ffe1da'],
+  green:  ['#3c8a2b', '#d9f0b8'],
+  gray:   ['#4b4b4d', '#d8d8d8'],
+  olive:  ['#7d7a2c', '#efe9b0'],
+  purple: ['#7b45cf', '#e6d8ff'],
+  teal:   ['#1f86a6', '#cdeef7'],
+  maroon: ['#6b3346', '#f0cfd8'],
+  blue:   ['#2433b0', '#d6dcff'],
+  black:  ['#1d1d1f', '#d9d9d9'],
+  white:  ['#f3f3f1', '#9a9aa3'],
+};
+const SHORTS = { tan: '#c49b73', blush: '#dcb6a8', brown: '#6a4935' };
+const cut = (n) => `../assets/raw/gen/cut/${n}.png`;
+const src = (n) => `../assets/raw/gen/src/${n}.png`;
+const word = (fill, w, extra = '') => `<svg class="word" viewBox="0 0 179 50" style="width:${w}px;fill:${fill};${extra}"><use href="#fe-word"/></svg>`;
+const fm = (fill, w, extra = '') => `<svg class="fm" viewBox="6 4 46 42" style="width:${w}px;fill:${fill};${extra}"><use href="#fm"/></svg>`;
+
+const boards = document.getElementById('boards');
+function board(out, w, h, html, { alpha = false, cls = '' } = {}) {
+  const el = document.createElement('div');
+  el.className = 'ab ' + cls; el.dataset.out = out; if (alpha) el.dataset.alpha = '';
+  el.style.width = w + 'px'; el.style.height = h + 'px';
+  if (out === 'pdp-olive') el.dataset.scale = '1.2'; // the original slot is 1200px
+  el.innerHTML = html; boards.appendChild(el); return el;
+}
+function img(file, x, y, w, h, extra = '') {
+  return `<img class="p" src="${file}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}" alt="">`;
+}
+// garment pair from a template; pos = {front:[x,y,w], back:[x,y,w]}
+function pair(tpl, colour, print, pos) {
+  const frag = document.getElementById(tpl).content.cloneNode(true);
+  const wrap = document.createElement('div');
+  wrap.appendChild(frag);
+  wrap.querySelectorAll('.g').forEach((g) => {
+    const [x, y, w] = pos[g.dataset.pos];
+    g.style.cssText = `left:${x}px;top:${y}px;width:${w}px;--c:${colour};--p:${print || '#fff'}`;
+  });
+  return wrap.innerHTML;
+}
+const teePair = (c, x0, y0, w, gap) => pair('tpl-tee-pair', TEES[c][0], TEES[c][1], { front: [x0, y0, w], back: [x0 + w - gap, y0 - 2, w] });
+const shortsPair = (cf, cb, x0, y0, w) => pair('tpl-shorts-pair', SHORTS[cf], '#ffffff', { front: [x0, y0 + w * 0.37, w], back: [x0 + w * 0.45, y0, w] }).replace(/--c:([^;]+);--p:#ffffff/, `--c:${SHORTS[cb]};--p:#ffffff`);
+
+// ---------- tee cut-outs (738x382) ----------
+for (const c of ['red', 'green', 'gray', 'olive', 'purple', 'teal', 'maroon']) board('tee-' + c, 738, 382, teePair(c, 0, 26, 400, 62), { alpha: true });
+board('shirt-red', 738, 382, teePair('red', 0, 26, 400, 62), { alpha: true });
+board('shirt-green', 738, 382, teePair('green', 0, 26, 400, 62), { alpha: true });
+
+// ---------- shorts cut-outs (550x432) ----------
+board('shorts-1', 550, 432, shortsPair('tan', 'tan', 0, 0, 380), { alpha: true });
+board('shorts-tan', 550, 432, shortsPair('tan', 'tan', 0, 0, 380), { alpha: true });
+board('shorts-2', 548, 432, shortsPair('blush', 'blush', 0, 0, 380), { alpha: true });
+board('shorts-brown', 550, 432, shortsPair('brown', 'brown', 0, 0, 380), { alpha: true });
+
+// ---------- product page: main cut-out + printed cards ----------
+board('pdp-main', 1200, 1200, teePair('red', 40, 420, 600, 90), { cls: 'white' });
+for (const c of ['red', 'blue', 'black', 'white', 'olive']) {
+  const [col, pr] = TEES[c];
+  const tint = c === 'white' ? '#e4e4ea' : `color-mix(in srgb, ${col} 22%, #fff)`;
+  board('pdp-' + c, 1000, 1000, `
+    <div style="inset:0;background:#f7f7f5"></div>
+    <div class="sai" style="left:0;right:0;top:40px;text-align:center;font-size:300px;color:${tint};letter-spacing:-.01em">BRAVE</div>
+    <div class="sai" style="left:0;right:0;top:300px;text-align:center;font-size:300px;color:${tint};letter-spacing:-.01em">ALWAYS</div>
+    <div style="left:330px;top:840px;width:500px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)"></div>
+    <div style="left:0;top:0;width:1000px;height:1000px">${teePair(c, 48, 300, 490, 76)}</div>
+    <div style="left:0;right:0;top:880px;text-align:center;font:600 20px 'Archivo';font-stretch:70%;letter-spacing:.2em;color:${tint === '#e4e4ea' ? '#b9b9c2' : tint}">FACE CHALLENGES HEAD-ON WITH COURAGE, STRENGTH AND UNWAVERING DETERMINATION</div>
+    <div style="left:400px;top:924px">${word('#111', 200)}</div>`);
+}
+
+// ---------- shorts card (shorts-khaki, 1000x1000) ----------
+board('shorts-khaki', 1000, 1000, `
+  <div style="inset:0;background:linear-gradient(135deg,#f2f2f2,#c9c9c9)"></div>
+  <div style="inset:0;background:${SHORTS.tan};clip-path:polygon(0 0,72% 0,38% 100%,0 100%)"></div>
+  <div class="sai" style="left:44px;top:40px;font-size:58px;color:#fff">KHAKI/BROWN</div>
+  <div style="left:44px;top:112px;width:390px;height:3px;background:rgba(255,255,255,.8)"></div>
+  <div style="left:0;top:0;width:1000px;height:1000px">${pair('tpl-shorts-pair', SHORTS.tan, '#ffffff', { front: [70, 300, 560], back: [420, 250, 560] }).replace(/--c:([^;]+);--p:#ffffff/, `--c:${SHORTS.brown};--p:#ffffff`)}</div>
+  <div style="left:44px;top:930px">${word('#fff', 170)}</div>
+  <div style="right:44px;top:910px">${fm('#9a9a9a', 64)}</div>`);
+
+// ---------- graphic tee (tee-shatter, 1000x1000) ----------
+board('tee-shatter', 1000, 1000, `
+  <img src="${src('skull-tee')}" style="inset:-60px;width:1120px;height:1120px;object-fit:cover;filter:blur(28px) brightness(.8)" alt="">
+  <img src="${src('skull-tee')}" style="left:0;top:${(1000 - 1000 * 1024 / 1536) / 2}px;width:1000px" alt="">`);
+
+// ---------- supplements on white (multiplied onto the grey tile) ----------
+const onWhite = (out, file, size, pad) => board(out, size, size, img(cut(file), pad, pad, size - 2 * pad, size - 2 * pad), { cls: 'white' });
+onWhite('sup-1', 'creatine', 817, 60);
+onWhite('sup-2', 'blend', 817, 60);
+onWhite('sup-3', 'mass', 817, 60);
+onWhite('sup-4', 'isolate', 817, 50);
+onWhite('rec-isolate', 'isolate', 817, 50);
+onWhite('rec-r1', 'ironvale-tub', 585, 14);
+board('prothin-whey', 600, 1067, img(cut('voltra'), 36, 100, 528, 867), { cls: 'white' });
+board('wake-grape', 800, 800, `
+  <div style="inset:0;background:radial-gradient(80% 70% at 50% 45%,#f6f6f6,#dcdcdc)"></div>
+  <div style="left:190px;top:690px;width:420px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.3),transparent)"></div>
+  ${img(cut('rush-white'), 150, 80, 500, 640)}`);
+
+// ---------- promo card + chips + accessories (cut-outs) ----------
+board('promo-nitro', 574, 574, img(cut('voltra'), 0, 0, 574, 574), { alpha: true });
+board('promo-rule1', 326, 485, img(cut('ironvale-tub'), 0, 0, 326, 485), { alpha: true });
+['creatine', 'ironvale-tub', 'blend', 'mass', 'voltra'].forEach((f, i) =>
+  board('chip-' + (i + 1), i % 2 ? 119 : 118, 176, img(cut(f), 0, 0, i % 2 ? 119 : 118, 176, 'object-position:50% 100%'), { alpha: true }));
+board('acc-1', 708, 430, img(cut('cap'), 0, 0, 708, 430), { alpha: true });
+board('rec-hat', 748, 460, img(cut('cap'), 0, 0, 748, 460), { alpha: true });
+board('acc-2', 306, 738, img(cut('shaker-white'), 0, 0, 306, 738, 'filter:hue-rotate(40deg) saturate(.8) brightness(1.08)'), { alpha: true });
+board('acc-3', 300, 736, img(cut('shaker-white'), 0, 0, 300, 736), { alpha: true });
+const blackShaker = (w, h) => img(cut('shaker-black'), 0, 0, w, h) +
+  `<div style="left:${w / 2}px;top:${h * 0.6}px;transform:translate(-50%,-50%) rotate(-90deg)">${word('rgba(255,255,255,.88)', h * 0.36)}</div>`;
+board('acc-4', 276, 700, blackShaker(276, 700), { alpha: true });
+board('rec-shaker', 276, 700, blackShaker(276, 700), { alpha: true });
+
+// ---------- bundles (960x960) ----------
+function bundle(out, title, sub, products, price, was, caption, foot) {
+  board(out, 960, 960, `
+    <div class="burst"></div>
+    ${fm('#fff', 54, 'left:40px;top:36px;position:absolute')}
+    <h2 class="sai">${title}<small>${sub}</small></h2>
+    <div class="shadow" style="inset:0">${products}</div>
+    <div class="price sai">${was ? `<s>₱${was}</s>` : ''}₱${price}</div>
+    <div class="cap">${caption}</div>
+    <div class="foot"><span>${foot}</span>${word('#111', 190)}</div>`, { cls: 'bundle' });
+}
+bundle('bundle-1', 'WHEY', 'BUNDLE',
+  img(cut('ironvale-pouch'), 150, 330, 300, 400) + img(cut('shaker-black'), 610, 340, 160, 380) + img(cut('ironvale-tub'), 360, 300, 300, 440),
+  '1,280', '', 'Ironvale 100% Whey tub + 2.2 lb pouch<br>with a free Ferrum shaker', 'Free shaker with every bundle');
+bundle('bundle-2', 'BUNDLE', 'DEALS',
+  img(cut('creatine'), 110, 400, 300, 330) + img(cut('rush-white'), 560, 400, 280, 330) + img(cut('blend'), 330, 300, 300, 440),
+  '1,280', '', 'Northpeak Whey Protein Blend + Creatine Monohydrate<br>+ Rush Pre-Workout', 'Whey, creatine and pre-workout');
+bundle('bundle-3', 'ENERGY', 'PRE + CREATINE',
+  img(cut('shaker-white'), 640, 330, 150, 380) + img(cut('creatine'), 150, 380, 320, 350) + img(cut('rush-white'), 380, 330, 300, 400),
+  '1,280', '1,600', 'Rush Pre-Workout, Grape + Northpeak Creatine<br>with a free shaker', 'Save ₱320 this month');
+bundle('bundle-4', 'VOLTRA', 'STACK',
+  img(cut('mass'), 140, 380, 260, 350) + img(cut('shaker-black'), 620, 340, 160, 380) + img(cut('voltra'), 340, 300, 300, 440),
+  '1,280', '', 'Voltra Nitro Whey + Northpeak Mass Gainer<br>with a free Ferrum shaker', 'Free shaker with every bundle');
+
+// ---------- promo banner art (1600x800) ----------
+board('promo-bg', 1600, 800, `
+  <div style="inset:0;background:radial-gradient(55% 75% at 74% 50%,#3a3a3a 0%,#1c1c1c 55%,#0e0e0e 100%)"></div>
+  <div class="sai" style="left:170px;top:250px;font-size:118px;color:#fff;letter-spacing:.01em">TRANSFORM<br>YOUR WORLD.</div>
+  <div style="left:176px;top:500px;font:600 26px 'Archivo';color:#bdbdbd;letter-spacing:.04em">The new Ferrum trucker hat</div>
+  <div style="left:176px;top:560px">${word('#fff', 220)}</div>
+  <div style="left:880px;top:560px;width:620px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)"></div>
+  ${img(cut('cap'), 860, 150, 660, 470, 'filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))')}`);
+
+// ---------- shop banner (1920x1080; visible band ~y 300-780) ----------
+board('shop-banner', 1920, 1080, `
+  <div style="inset:0;background:radial-gradient(60% 50% at 50% 50%,#383838 0%,#1a1a1a 60%,#101010 100%)"></div>
+  <div style="left:50%;top:540px;transform:translate(-50%,-50%);opacity:.07">${word('#fff', 1500)}</div>
+  <div style="left:0;right:0;top:742px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)"></div>
+  <div class="shadow" style="inset:0">
+    ${img(cut('rush-white'), 250, 520, 170, 225)}
+    ${img(cut('creatine'), 400, 500, 210, 245)}
+    ${img(cut('blend'), 590, 400, 230, 345)}
+    ${img(cut('ironvale-tub'), 805, 380, 240, 365)}
+    ${img(cut('voltra'), 1030, 390, 235, 355)}
+    ${img(cut('mass'), 1250, 420, 210, 325)}
+    ${img(cut('shaker-black'), 1470, 470, 110, 275)}
+    ${img(cut('isolate'), 1560, 540, 200, 205)}
+  </div>`);
+
+// ---------- sprite (wordmark) from the site's header partial ----------
+fetch('../partials/header.html').then((r) => r.text()).then((t) => {
+  const m = t.match(/<svg[^>]*class="sprite"[\s\S]*?<\/svg>/) || t.match(/<svg[\s\S]*?<\/svg>/);
+  document.getElementById('sprite').innerHTML = m[0];
+  document.documentElement.dataset.ready = '1';
+});
+</script>
+</body>
+</html>
