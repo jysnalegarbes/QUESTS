@@ -4,7 +4,7 @@
   sliding active-link bar, mobile menu), search overlay, inquiry form
   (floating labels, headcount stepper, code check), newsletter, the ticker
   (speeds up and reverses with scroll), the job carousel (drifts, drags),
-  tilting service cards and GSAP scroll motion.
+  expanding service panels and GSAP scroll motion.
 
   ?shot      screenshot mode: no smooth scroll, no reveals, no loops
   ?shot=id   ...and jump to that section
@@ -183,7 +183,7 @@
 
   function buildIndex() {
     $$('.job h3').forEach(function (h) { index.push({ t: h.textContent, k: 'Job opening', el: '#careers' }); });
-    $$('.svc h3').forEach(function (h) { index.push({ t: h.textContent.replace(/\s+/g, ' '), k: 'Service', el: '#services' }); });
+    $$('.panel__title').forEach(function (h) { index.push({ t: h.textContent.replace(/\s+/g, ' ').trim(), k: 'Service', el: '#services' }); });
     $$('.ind').forEach(function (li) { index.push({ t: li.textContent.trim(), k: 'Industry', el: '#about' }); });
     $$('.lead h3, .post h3').forEach(function (h) { index.push({ t: h.textContent, k: 'Blog', el: '#news' }); });
   }
@@ -419,22 +419,72 @@
     wrap.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
 
-  /* ---------- Service cards tilt toward the pointer ---------- */
+  /* ---------- Services: expanding photo panels (desktop) ---------- */
 
-  function mountTilt() {
-    if (!animate || !fine) return;
-    $$('[data-tilt]').forEach(function (card) {
-      var rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' });
-      var ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' });
-      var ty = gsap.quickTo(card, 'y', { duration: 0.6, ease: 'power3.out' });
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        ry(px * 10); rx(-py * 8); ty(-u(10));
+  var panelCtl = null;
+  function mountPanels() {
+    var panels = $$('[data-panel]');
+    if (!panels.length) return;
+    var GROW = 3.2;
+    var current = 0;
+    var intent;
+
+    function apply(i, instant) {
+      panels.forEach(function (p, k) {
+        var on = k === i;
+        var img = $('.panel__media img', p);
+        var shade = $('.panel__shade', p);
+        var body = $('.panel__body', p);
+        p.classList.toggle('is-open', on);
+        $('[data-panel-btn]', p).setAttribute('aria-expanded', String(on));
+        if (!hasGsap) return;
+        if (instant || !animate) {
+          gsap.set(p, { flexGrow: on ? GROW : 1 });
+          gsap.set(img, { scale: on ? 1 : 1.12 });
+          gsap.set(shade, { '--wash': on ? 0 : 0.62 });
+          gsap.set(body, { opacity: on ? 1 : 0, y: 0 });
+          return;
+        }
+        gsap.to(p, { flexGrow: on ? GROW : 1, duration: 1, ease: 'expo.inOut', overwrite: 'auto' });
+        gsap.to(img, { scale: on ? 1 : 1.12, duration: 1.4, ease: 'expo.out', overwrite: 'auto' });
+        gsap.to(shade, { '--wash': on ? 0 : 0.62, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
+        if (on) gsap.fromTo(body, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.35, ease: 'expo.out', overwrite: 'auto' });
+        else gsap.set(body, { opacity: 0 });
       });
-      card.addEventListener('pointerleave', function () { rx(0); ry(0); ty(0); });
+    }
+
+    function open(i, force) {
+      if (!desktop.matches) return;
+      if (i === current && !force) return;
+      current = i;
+      apply(i, false);
+    }
+
+    panels.forEach(function (p, i) {
+      p.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(intent);
+        intent = setTimeout(function () { open(i); }, 110);
+      });
+      p.addEventListener('pointerleave', function () { clearTimeout(intent); });
+      p.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        open(i);
+      });
+      $('[data-panel-btn]', p).addEventListener('focus', function () { open(i); });
     });
+
+    function sync() {
+      if (desktop.matches) apply(current, true);
+      else if (hasGsap) {
+        panels.forEach(function (p) {
+          gsap.set([p, $('.panel__media img', p), $('.panel__shade', p), $('.panel__body', p)], { clearProps: 'all' });
+        });
+      }
+    }
+    desktop.addEventListener('change', sync);
+    sync();
+    panelCtl = { panels: panels, open: open };
   }
 
   /* ---------- Motion ---------- */
@@ -499,17 +549,28 @@
       .from('.inquiry__grid > *, .btn--submit', { y: 24, opacity: 0, duration: 0.8, stagger: 0.05, ease: 'expo.out' }, 0.4);
     gsap.fromTo('.inquiry', { '--bar': 0 }, { '--bar': 1, duration: 1.2, ease: 'expo.inOut', scrollTrigger: once('[data-form]', 'top 88%') });
 
-    // Services: map drifts; cards flip up in 3D, their rules draw across
+    // Services: map drifts; the panels rise as equal columns, then the
+    // first one opens out
     gsap.fromTo('[data-bg]', { yPercent: -12, scale: 1.1 }, {
       yPercent: 0, scale: 1, ease: 'none',
       scrollTrigger: { trigger: '.services', start: 'top bottom', end: 'bottom top', scrub: true },
     });
-    $$('.svc').forEach(function (card, i) {
-      gsap.timeline({ scrollTrigger: once('.svcs', 'top 85%') })
-        .from(card, { y: 120, rotationX: -35, opacity: 0, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out' }, i * 0.1)
-        .from($('hr', card), { scaleX: 0, duration: 1, ease: 'expo.inOut' }, i * 0.1 + 0.45)
-        .from($('.svc__window', card), { opacity: 0, scale: 0.6, transformOrigin: '100% 0%', duration: 1.2, ease: 'expo.out' }, i * 0.1 + 0.5);
-    });
+    if (panelCtl && desktop.matches) {
+      var ps = panelCtl.panels;
+      var round = ' round ' + u(20) + 'px)';
+      gsap.set(ps, { flexGrow: 1 });
+      gsap.set($('.panel__body', ps[0]), { opacity: 0 });
+      gsap.set($('.panel__media img', ps[0]), { scale: 1.12 });
+      gsap.set($('.panel__shade', ps[0]), { '--wash': 0.62 });
+      gsap.timeline({ scrollTrigger: once('[data-panels]', 'top 80%') })
+        .fromTo(ps, { clipPath: 'inset(100% 0% 0% 0%' + round, y: u(80) }, {
+          clipPath: 'inset(0% 0% 0% 0%' + round, y: 0, duration: 1.3, stagger: 0.09, ease: 'expo.out', clearProps: 'clipPath',
+        })
+        .from($$('.panel__num, .panel__title', $('[data-panels]')), { y: 30, opacity: 0, duration: 0.9, stagger: 0.05, ease: 'expo.out' }, 0.4)
+        .add(function () { panelCtl.open(0, true); }, 0.75);
+    } else {
+      gsap.from('.panel', { y: 60, opacity: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: once('[data-panels]', 'top 88%') });
+    }
 
     // The thick part of the divider slides along as you scroll past it
     gsap.fromTo('[data-divider]', { x: function () { return -u(436); } }, {
@@ -525,15 +586,30 @@
     });
     gsap.from('.ind__ic', { scale: 0, rotate: -60, duration: 0.9, stagger: 0.07, ease: 'back.out(2.4)', delay: 0.35, scrollTrigger: once('.inds', 'top 88%') });
 
-    // Quadrants: photos slide open from the outside edge and drift
-    $$('[data-quad-img]').forEach(function (fig) {
-      var left = fig.getAttribute('data-quad-img') === 'left';
-      var img = $('img', fig);
-      gsap.timeline({ scrollTrigger: once(fig, 'top 85%') })
-        .fromTo(fig, { clipPath: left ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
-        .from(img, { scale: 1.25, duration: 2, ease: 'expo.out' }, 0.2);
-      gsap.fromTo(img, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // About: the big photo opens from the top, the small one rises into its
+    // corner; at scroll they drift at different speeds
+    var big = $('.about__big');
+    var small = $('.about__small');
+    if (big && small) {
+      var r = ' round ' + u(24) + 'px)';
+      gsap.timeline({ scrollTrigger: once('.about__media', 'top 80%') })
+        .fromTo(big, { clipPath: 'inset(0% 0% 100% 0%' + r }, { clipPath: 'inset(0% 0% 0% 0%' + r, duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
+        .from($('img', big), { scale: 1.3, duration: 2, ease: 'expo.out' }, 0.2)
+        .from(small, { y: u(120), opacity: 0, rotate: 4, duration: 1.4, ease: 'expo.out' }, 0.55)
+        .from('.about__mark', { scale: 0, rotate: -120, duration: 1.2, ease: 'back.out(2)' }, 0.8);
+      gsap.fromTo($('img', big), { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.fromTo($('img', small), { yPercent: -14 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+    gsap.from('.about__ic', { scale: 0, rotate: -90, duration: 0.9, stagger: 0.1, delay: 0.2, ease: 'back.out(2.4)', scrollTrigger: once('.about__points', 'top 90%') });
+
+    // Advantage: each row's hairline draws, its number rolls up, the copy follows
+    $$('[data-edge]').forEach(function (row, i) {
+      gsap.timeline({ scrollTrigger: once(row, 'top 88%') })
+        .fromTo(row, { '--line': 0 }, { '--line': 1, duration: 1.2, ease: 'expo.inOut' }, i * 0.08)
+        .from($('.edge__num span', row), { yPercent: 110, duration: 1, ease: 'expo.out' }, i * 0.08 + 0.3)
+        .from($$('h3, p', row), { y: 24, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, i * 0.08 + 0.35);
     });
+
     $$('[data-list]').forEach(function (ul) {
       gsap.from(ul.children, { x: -30, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out', scrollTrigger: once(ul, 'top 90%') });
     });
@@ -577,11 +653,11 @@
     buildIndex();
     mountTicker();
     mountJobs();
+    mountPanels();
     mountSpy();
     if (animate) {
       intro();
       reveals();
-      mountTilt();
     }
     root.classList.add('is-ready');
     placeBar(activeLink);

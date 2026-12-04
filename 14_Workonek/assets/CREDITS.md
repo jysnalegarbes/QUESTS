@@ -5,8 +5,9 @@ Workonek is a fictional brand (Jayson's own name and logo for a recycled design 
 | Files | Source |
 |---|---|
 | img/blog-lead.webp | Pixabay, photo 1979261 by 089photoshootings (Pixabay Content License; commercial use, no attribution required): https://pixabay.com/photos/people-business-meeting-1979261/ . Replaces the design's image, which carried a Freepik preview watermark. |
-| img/*.webp (all others), icons/*.webp | From the original design (Freepik; Jayson's premium licence, downloaded while subscribed) |
-| svg/logo*.svg, img/mark*.webp | Workonek logo, Jayson's own |
+| img/hero, team, services-bg, svc-*, about-*, blog-future, blog-productivity, blog-industries | Generated with ChatGPT (OpenAI image generation, Jayson's account, 2026-12); fictional people; cropped to each slot |
+| icons/*.webp | From the original design (Freepik; Jayson's premium licence, downloaded while subscribed) |
+| svg/logo.svg, the `#wk-mark` sprite | Workonek logo, Jayson's own |
 | svg/ic-*.svg, svg/social-*.svg | Vectors from the original design (platform marks used only as links) |
 
 Fonts: Poppins via Google Fonts (SIL Open Font License).
