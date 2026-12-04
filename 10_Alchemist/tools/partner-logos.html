@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  Ferrum demo: fictional partner-gym logos (source for assets/img/partner-1..7.webp).
+  Every name and mark here is invented for the demo. Each SVG's viewBox = the slot's pixel size.
+  Render: serve this folder, open the page and screenshot each <svg> with a transparent background, then
+  convert to webp (see assets/CREDITS.md).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ferrum partner logos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500;100..125,800&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@700;800&family=Saira:ital,wght@1,900&display=block">
+<style>
+  body { margin: 0; padding: 20px; background: transparent; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  svg { display: block; }
+  .os { font-family: 'Oswald', sans-serif; }
+  .sa { font-family: 'Saira', sans-serif; font-style: italic; font-weight: 900; }
+  .ar { font-family: 'Archivo', sans-serif; }
+  .pf { font-family: 'Playfair Display', serif; }
+</style>
+</head>
+<body>
+
+<!-- 1. Forge District Gym: round badge, anvil -->
+<svg id="partner-1" width="219" height="219" viewBox="0 0 219 219">
+  <defs>
+    <path id="fd-top" d="M33.5 109.5 A76 76 0 0 1 185.5 109.5"/>
+    <path id="fd-bot" d="M19.5 109.5 A90 90 0 0 0 199.5 109.5"/>
+  </defs>
+  <circle cx="109.5" cy="109.5" r="108" fill="#1b1a19"/>
+  <circle cx="109.5" cy="109.5" r="101" fill="none" stroke="#e8572a" stroke-width="2.5"/>
+  <circle cx="109.5" cy="109.5" r="66" fill="none" stroke="#e8572a" stroke-width="1.5" opacity=".55"/>
+  <text class="os" font-weight="600" font-size="17" letter-spacing="4" fill="#f3efe8" text-anchor="middle"><textPath href="#fd-top" startOffset="50%">FORGE DISTRICT</textPath></text>
+  <text class="os" font-weight="600" font-size="15" letter-spacing="5" fill="#f3efe8" text-anchor="middle"><textPath href="#fd-bot" startOffset="50%">GYM · EST 2019</textPath></text>
+  <circle cx="32" cy="109.5" r="3" fill="#e8572a"/><circle cx="187" cy="109.5" r="3" fill="#e8572a"/>
+  <!-- sparks -->
+  <g stroke="#e8572a" stroke-width="4" stroke-linecap="round">
+    <line x1="109.5" y1="62" x2="109.5" y2="74"/>
+    <line x1="88" y1="68" x2="94" y2="78"/>
+    <line x1="131" y1="68" x2="125" y2="78"/>
+  </g>
+  <!-- anvil -->
+  <path fill="#e8572a" d="M62 88 Q78 88 84 84 H156 V100 H146 Q136 102 133 114 H142 V124 H84 V114 H93 Q90 102 80 100 Q68 98 62 88 Z"/>
+  <rect x="76" y="130" width="74" height="7" rx="2" fill="#f3efe8"/>
+</svg>
+
+<!-- 2. Pulse 24 Fitness: black block, heartbeat line -->
+<svg id="partner-2" width="364" height="226" viewBox="0 0 364 226">
+  <rect width="364" height="226" fill="#0c0d0c"/>
+  <text class="sa" x="182" y="104" font-size="74" fill="#fff" text-anchor="middle" letter-spacing="-1">PULSE<tspan fill="#c6f432">24</tspan></text>
+  <polyline fill="none" stroke="#c6f432" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"
+    points="34,140 150,140 162,122 176,162 190,112 204,150 214,140 330,140"/>
+  <text class="ar" x="182" y="190" font-weight="500" font-size="17" letter-spacing="9" fill="#bdbdb6" text-anchor="middle" style="font-stretch:110%">FITNESS · OPEN 24/7</text>
+</svg>
+
+<!-- 3. Northline Fitness Center: navy block, compass needle -->
+<svg id="partner-3" width="362" height="226" viewBox="0 0 362 226">
+  <rect width="362" height="226" fill="#10243a"/>
+  <g transform="translate(181 58)">
+    <polygon points="0,-34 13,0 0,8" fill="#fff"/>
+    <polygon points="0,-34 -13,0 0,8" fill="#9cc7e8"/>
+    <polygon points="0,8 13,0 0,30" fill="#9cc7e8" opacity=".45"/>
+    <polygon points="0,8 -13,0 0,30" fill="#fff" opacity=".45"/>
+  </g>
+  <text class="os" x="181" y="150" font-weight="600" font-size="58" letter-spacing="5" fill="#fff" text-anchor="middle">NORTHLINE</text>
+  <line x1="62" y1="170" x2="300" y2="170" stroke="#9cc7e8" stroke-width="1.5" opacity=".6"/>
+  <text class="ar" x="181" y="196" font-weight="500" font-size="15" letter-spacing="8" fill="#9cc7e8" text-anchor="middle">FITNESS CENTER</text>
+</svg>
+
+<!-- 4. Ironbark Strength Club: hexagon badge -->
+<svg id="partner-4" width="227" height="227" viewBox="0 0 227 227">
+  <polygon points="113.5,3 209,58.25 209,168.75 113.5,224 18,168.75 18,58.25" fill="#1f3a2b"/>
+  <polygon points="113.5,15 198.5,64.25 198.5,162.75 113.5,212 28.5,162.75 28.5,64.25" fill="none" stroke="#d9c79a" stroke-width="2"/>
+  <!-- barbell -->
+  <g fill="#d9c79a">
+    <rect x="62" y="70" width="103" height="5" rx="2"/>
+    <rect x="68" y="58" width="9" height="29" rx="2"/>
+    <rect x="79" y="62" width="7" height="21" rx="2"/>
+    <rect x="150" y="58" width="9" height="29" rx="2"/>
+    <rect x="141" y="62" width="7" height="21" rx="2"/>
+  </g>
+  <text class="os" x="113.5" y="132" font-weight="700" font-size="32" letter-spacing="2" fill="#f4efe2" text-anchor="middle">IRONBARK</text>
+  <text class="ar" x="113.5" y="155" font-weight="800" font-size="11" letter-spacing="3.6" fill="#d9c79a" text-anchor="middle">STRENGTH CLUB</text>
+  <text class="ar" x="113.5" y="182" font-weight="500" font-size="10" letter-spacing="3" fill="#f4efe2" opacity=".7" text-anchor="middle">EST. 2016</text>
+</svg>
+
+<!-- 5. Bayside Boxing: red tile, waves -->
+<svg id="partner-5" width="228" height="226" viewBox="0 0 228 226">
+  <rect width="228" height="226" fill="#d3262b"/>
+  <text class="sa" x="114" y="98" font-size="47" fill="#fff" text-anchor="middle">BAYSIDE</text>
+  <text class="sa" x="114" y="146" font-size="47" fill="#121a33" text-anchor="middle">BOXING</text>
+  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+    <path d="M40 172 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/>
+    <path d="M40 188 q12 -10 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" opacity=".55"/>
+  </g>
+</svg>
+
+<!-- 6. Kettle & Co. Gym: kettlebell, serif wordmark -->
+<svg id="partner-6" width="326" height="218" viewBox="0 0 326 218">
+  <g transform="translate(163 0)">
+    <path fill="#161616" fill-rule="evenodd" d="M-30 46 Q-30 14 0 14 Q30 14 30 46 L26 52 A46 46 0 1 1 -26 52 Z
+      M-17 46 Q-17 27 0 27 Q17 27 17 46 L15 49 A46 46 0 0 0 -15 49 Z"/>
+    <text class="pf" x="0" y="113" font-weight="800" font-size="46" fill="#fff" text-anchor="middle">&amp;</text>
+  </g>
+  <text class="pf" x="163" y="170" font-weight="800" font-size="40" fill="#161616" text-anchor="middle">Kettle &amp; Co.</text>
+  <g stroke="#b8862f" stroke-width="2"><line x1="88" y1="196" x2="128" y2="196"/><line x1="198" y1="196" x2="238" y2="196"/></g>
+  <text class="ar" x="163" y="202" font-weight="800" font-size="16" letter-spacing="8" fill="#b8862f" text-anchor="middle">GYM</text>
+</svg>
+
+<!-- 7. Summit Athletics: twin peaks -->
+<svg id="partner-7" width="226" height="226" viewBox="0 0 226 226">
+  <g transform="translate(113 30)">
+    <polygon points="-62,92 -18,22 26,92" fill="#127a6e"/>
+    <polygon points="-22,92 22,4 66,92" fill="#1ab3a1"/>
+    <polygon points="22,4 34,28 26,34 18,26 10,32" fill="#fff"/>
+    <rect x="-70" y="92" width="140" height="5" fill="#127a6e"/>
+  </g>
+  <text class="ar" x="113" y="168" font-weight="800" font-size="40" letter-spacing="1" fill="#10302c" text-anchor="middle" style="font-stretch:120%">SUMMIT</text>
+  <text class="ar" x="113" y="195" font-weight="500" font-size="14" letter-spacing="7.5" fill="#127a6e" text-anchor="middle">ATHLETICS</text>
+</svg>
+
+</body>
+</html>
