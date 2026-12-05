@@ -1,7 +1,7 @@
 # AI micro-drama series: editing
 
 Claude edits Jayson's AI-generated scenes (cuts, grade, effects, captions) with free tools.
-Kdenlive 26.08.3 is the editor (see global CLAUDE.md); Claude writes the project, Jayson opens it to tweak.
+**Status 2026-12-05: Kdenlive UNINSTALLED at Jayson's request; he edits in CapCut.** The `.kdenlive` pipeline below is archived (it can't render without Kdenlive). Still useful: the series LUT (`luts/series-look-v1.cube`, load in CapCut via Adjust → LUT) and `tools/make_lut.py` to retune it.
 
 ## Folders
 - `source/` original generated clips (gitignored; QUESTS is a PUBLIC repo: no media in git).
