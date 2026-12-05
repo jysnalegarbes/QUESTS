@@ -1,0 +1,8 @@
+# media never goes to the public QUESTS repo
+source/
+media/
+renders/
+stills/
+*.mp4
+*.mov
+*.wav

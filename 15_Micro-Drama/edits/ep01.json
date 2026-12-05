@@ -1,0 +1,22 @@
+{
+  "name": "ep01",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "look": {
+    "lut": "luts/series-look-v1.cube",
+    "grain": 12,
+    "vignette": { "radius": 0.5, "smooth": 0.6, "opacity": 0.72 },
+    "letterbox": 60
+  },
+  "audio_gain_db": 12,
+  "clips": [
+    {
+      "src": "media/ep01_sc01_umbrella_1080.mp4",
+      "in": 0,
+      "out": 143,
+      "fade_in": 12,
+      "fade_out": 8
+    }
+  ]
+}
