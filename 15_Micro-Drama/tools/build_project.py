@@ -127,10 +127,9 @@ def build(spec):
         props(tr, tp)
         for pe in pl:
             ET.SubElement(tr, "track", {"producer": pe.get("id"), **({"hide": "video"} if audio else {"hide": "audio"})})
-        if audio:
-            filt(tr, f"{tid}_vol", "volume", "volume", {"window": 75, "max_gain": "20dB", "level": 0, "channel_mask": -1, "internal_added": 237})
-            filt(tr, f"{tid}_pan", "panner", "panner", {"channel": -1, "split": "", "start": 0.5, "internal_added": 237})
-            filt(tr, f"{tid}_meter", "audiolevel", "audiolevel", {"iec_scale": 0, "dbpeak": 1, "disable": 1, "internal_added": 237})
+        # No track-level volume/panner/audiolevel filters: Kdenlive adds its
+        # own on load, and hand-written ones crashed it (libmlt access
+        # violation ~12 s after opening, 2026-12-05).
         return tid
 
     a1 = track("tractor_a1", a_entries, True)

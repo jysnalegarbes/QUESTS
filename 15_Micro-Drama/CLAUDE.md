@@ -21,6 +21,7 @@ LUT (avfilter.lut3d) → vignette (MLT `vignette`, radius 0.5 / smooth 0.6 / opa
 - Picture fades go on the master AFTER the look, never on clips: LUT lifts black + vignette shades it → visible oval during fades.
 - avfilter.drawbox: `av.t` must be a number (bar height); `fill` is read as 0 → no bar.
 - MLT `grain` brightens the image; use avfilter.noise. Grain below ~10 disappears in the H.264 render.
+- Never write the audio-track helper filters (volume/panner/audiolevel with internal_added): Kdenlive adds its own, and hand-written ones crashed it ~12 s after opening.
 - Kdenlive drops effects that have no definition in `bin/data/kdenlive/effects/` (check there before using one).
 - Clip audio from the generator is quiet (~−36 dB mean): +12 dB clip gain.
 
