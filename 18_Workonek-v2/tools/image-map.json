@@ -1,0 +1,14 @@
+{
+ "hero": {"file": "Diverse Workforce Team Portrait.png", "fx": 0.5, "fy": 0.5},
+ "about-1": {"file": "Warm Office Interview Handshake.png", "fx": 0.5, "fy": 0.45},
+ "about-2": {"file": "Collaborative Team Around Laptop.png", "fx": 0.5, "fy": 0.5},
+ "why": {"file": "Warm Coworking Conversation.png", "fx": 0.5, "fy": 0.4},
+ "ind-manufacturing": {"file": "Collaborative Factory Tablet Inspection.png", "fx": 0.5, "fy": 0.4},
+ "ind-healthcare": {"file": "Scientist Inspecting Red Sample Tube.png", "fx": 0.5, "fy": 0.35},
+ "ind-tech": {"file": "Focused Developer at a Modern Standing Desk.png", "fx": 0.5, "fy": 0.4},
+ "ind-permanent": {"file": "Welcoming Office Badge Handoff.png", "fx": 0.5, "fy": 0.4},
+ "blog-1": {"file": "Warm Office Welcome.png", "fx": 0.5, "fy": 0.5},
+ "blog-2": {"file": "Smiling Hybrid Work Video Call.png", "fx": 0.5, "fy": 0.5},
+ "blog-3": {"file": "Diverse Team Collaboration in Modern Office.png", "fx": 0.5, "fy": 0.45},
+ "blog-4": {"file": "Thoughtful Home Office with Blank Paper.png", "fx": 0.5, "fy": 0.3}
+}
