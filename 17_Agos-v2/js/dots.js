@@ -14,7 +14,7 @@
     var w = 0, h = 0, cols = 0, rows = 0;
     var ptr = { x: -999, y: -999, a: 0 };
     var visible = false, running = false, last = 0, t = 0;
-    var still = !!opts.still;
+    var still = !!opts.still, settle = 5;   // seconds of ambient drift, then it rests until the pointer returns
 
     function resize() {
       var r = canvas.getBoundingClientRect();
@@ -54,19 +54,21 @@
       if (!visible || document.hidden) return;
       var dt = Math.min(Math.max((now - last) / 1000, 0), 0.1);
       if (now - last < 32) { schedule(); return; }
-      last = now; t += dt;
+      last = now;
+      if (settle > 0) { settle -= dt; t += dt; }
       ptr.a *= Math.pow(0.12, dt);
       draw();
-      schedule();
+      if (settle > 0 || ptr.a > 0.004) schedule();
     }
     function schedule() { if (!running && !still) { running = true; requestAnimationFrame(frame); } }
 
     canvas.parentElement.addEventListener('pointermove', function (e) {
       var r = canvas.getBoundingClientRect();
       ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.a = Math.min(1, ptr.a + 0.35);
+      last = performance.now(); schedule();
     }, { passive: true });
 
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { last = performance.now(); schedule(); } }).observe(canvas);
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { settle = 5; last = performance.now(); schedule(); } }).observe(canvas);
     new ResizeObserver(resize).observe(canvas);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = performance.now(); schedule(); } });
     resize();

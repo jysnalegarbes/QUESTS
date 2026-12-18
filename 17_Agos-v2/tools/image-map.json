@@ -1,0 +1,22 @@
+{
+ "hero": {"file": "Industrial Workers Installing Fire-Sprinkler Pipes.png", "fx": 0.5, "fy": 0.75},
+ "about-main": {"file": "Industrial Supervisor Among Red Pipes.png", "fx": 0.5, "fy": 0.3},
+ "about-detail": {"file": "Industrial Fire System Valve and Gauge.png", "fx": 0.4, "fy": 0.5},
+ "step-survey": {"file": "Construction Engineer Measuring Ceiling Pipes.png", "fx": 0.5, "fy": 0.5},
+ "step-install": {"file": "Industrial Pipe Installation Team.png", "fx": 0.5, "fy": 0.4},
+ "step-commission": {"file": "Technician Inspecting Industrial Pumps.png", "fx": 0.5, "fy": 0.5},
+ "svc-plumbing": {"file": "Industrial Plumber Securing PVC and Copper Pipes.png", "fx": 0.5, "fy": 0.5},
+ "svc-sprinklers": {"file": "Industrial Red Sprinkler Pipeline.png", "fx": 0.5, "fy": 0.5},
+ "svc-alarm": {"file": "Ceiling Sensor Maintenance in Corridor.png", "fx": 0.5, "fy": 0.4},
+ "svc-pumps": {"file": "Sunset Rooftop Pump Station Maintenance.png", "fx": 0.5, "fy": 0.5},
+ "code-flow": {"file": "Industrial Fire Hose Pressure Test.png", "fx": 0.4, "fy": 0.5},
+ "code-handover": {"file": "Plumbing Systems Handover Inspection.png", "fx": 0.5, "fy": 0.5},
+ "code-joint": {"file": "Red Grooved Pipe Coupling.png", "fx": 0.5, "fy": 0.5},
+ "code-building": {"file": "Modern Condo at Blue Hour.png", "fx": 0.5, "fy": 0.5},
+ "faq-plan": {"file": "Plumbing and Fire Protection Blueprint.png", "fx": 0.5, "fy": 0.5},
+ "faq-van": {"file": "Professional Plumbing Crew at Work.png", "fx": 0.5, "fy": 0.5},
+ "faq-riser": {"file": "Inspecting Red Utility Pipes.png", "fx": 0.5, "fy": 0.4},
+ "note-test": {"file": "Fire Sprinkler Pressure Testing.png", "fx": 0.5, "fy": 0.5},
+ "note-ceiling": {"file": "Exposed Ceiling Services in Red and Blue.png", "fx": 0.5, "fy": 0.5},
+ "note-handover": {"file": "Project Handover Checklist.png", "fx": 0.5, "fy": 0.5}
+}

@@ -258,11 +258,16 @@
   function steps() {
     var list = $$('[data-step]');
     if (!list.length) return;
-    function open(s) { list.forEach(function (x) { x.classList.toggle('is-open', x === s); }); }
+    function open(s) {
+      list.forEach(function (x) {
+        var on = x === s;
+        x.classList.toggle('is-open', on);
+        $('.step__btn', x).setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
     list.forEach(function (s) {
       s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && desk.matches) open(s); });
-      s.addEventListener('focus', function () { open(s); });
-      s.addEventListener('click', function () { open(s); });
+      s.addEventListener('click', function () { open(s); });   // mouse/touch anywhere on the panel; the button is the keyboard + screen-reader control
     });
     if (animate) {
       gsap.from(list, { y: 70, opacity: 0, duration: 1.2, stagger: 0.12, ease: EASE, scrollTrigger: { trigger: '[data-steps]', start: 'top 82%', once: true } });

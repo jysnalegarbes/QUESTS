@@ -19,7 +19,7 @@
     'varying vec2 vUv;',
     'uniform sampler2D uTex;',
     'uniform vec2 uRes;uniform vec2 uImg;',
-    'uniform float uTime,uReveal,uDip,uRad,uShift,uZoom,uVel;',
+    'uniform float uAmb;uniform float uTime,uReveal,uDip,uRad,uShift,uZoom,uVel;',
     'uniform vec2 uPtr;',
     'float rbox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}',
     'void main(){',
@@ -45,7 +45,7 @@
     '  vec2 flow=normalize(pv+1e-4)*sin(dist*34.-uTime*4.5)*.014*k;',
     // slow ambient drift once the water has settled
     '  float calm=smoothstep(.85,1.,uReveal);',
-    '  vec2 amb=vec2(sin(vUv.y*13.+uTime*.7),cos(vUv.x*10.+uTime*.6))*.0022*calm;',
+    '  vec2 amb=vec2(sin(vUv.y*13.+uTime*.7),cos(vUv.x*10.+uTime*.6))*.0022*calm*uAmb;',
     // cover-fit the photo, with zoom + scroll shift
     '  float sc=max(uRes.x/uImg.x,uRes.y/uImg.y);',
     '  vec2 uv=(vUv-.5)*uRes/(uImg*sc)/uZoom+.5;',
@@ -97,12 +97,12 @@
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     var U = {};
-    ['uTex', 'uRes', 'uImg', 'uTime', 'uReveal', 'uDip', 'uRad', 'uShift', 'uZoom', 'uVel', 'uPtr'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uTex', 'uRes', 'uImg', 'uTime', 'uReveal', 'uDip', 'uRad', 'uShift', 'uZoom', 'uVel', 'uPtr', 'uAmb'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
     var st = { reveal: opts.reveal == null ? 0 : opts.reveal, dip: 0.0577, rad: 30, shift: 0, zoom: 1.06 };
     var ptr = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, vel: 0, last: 0 };
     var dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.75);
-    var visible = true, alive = true, running = false, t0 = performance.now(), last = t0, imgW = 1, imgH = 1;
+    var settledAt = 0, visible = true, alive = true, running = false, t0 = performance.now(), last = t0, imgW = 1, imgH = 1;
 
     function size() {
       var r = canvas.getBoundingClientRect();
@@ -123,6 +123,10 @@
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
       gl.uniform2f(U.uImg, imgW, imgH);
       gl.uniform1f(U.uTime, (now - t0) / 1000);
+      if (st.reveal >= 0.99 && !settledAt) settledAt = now;
+      if (st.reveal < 0.99) settledAt = 0;
+      var amb = settledAt ? Math.max(0, 1 - (now - settledAt) / 5000) : 1;
+      gl.uniform1f(U.uAmb, amb);
       gl.uniform1f(U.uReveal, st.reveal);
       gl.uniform1f(U.uDip, st.dip * canvas.width);
       gl.uniform1f(U.uRad, st.rad * dpr);
@@ -133,7 +137,8 @@
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      kick();
+      // rest once the drift has faded and the pointer is still (wakes on move / scroll / set)
+      if (amb > 0 || ptr.vel > 0.004 || Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.0005) kick();
     }
     function kick() { if (!running && alive) { running = true; requestAnimationFrame(frame); } }
 
@@ -144,12 +149,14 @@
       var speed = Math.hypot(x - ptr.tx, (y - ptr.ty) * r.height / r.width) / (dt / 1000);
       ptr.vel = Math.min(1.4, ptr.vel * 0.6 + speed * 0.5);
       ptr.tx = x; ptr.ty = y; ptr.last = now;
+      last = now; kick();
     }
     function onLeave() { ptr.vel *= 0.4; }
 
     var io = new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { last = performance.now(); kick(); } });
     io.observe(canvas);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = performance.now(); kick(); } });
+    addEventListener('resize', function () { kick(); });
     if (window.matchMedia('(hover: hover)').matches) {
       canvas.parentElement.addEventListener('pointermove', onMove, { passive: true });
       canvas.parentElement.addEventListener('pointerleave', onLeave);

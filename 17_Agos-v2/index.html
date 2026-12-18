@@ -9,9 +9,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0A2E2D">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 3.5C32 3.5 11 27.6 11 41.5a21 21 0 0 0 42 0C53 27.6 32 3.5 32 3.5Z%27 fill=%27%230F5C5A%27/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&family=Mrs+Saint+Delafield&display=swap">
+  <link rel="preload" href="./assets/fonts/mulish.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./vendor/lenis.css">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="preload" as="image" href="./assets/img/hero.webp" fetchpriority="high">
@@ -147,27 +145,27 @@
           <p class="lead" data-rise>Plumbing and fire systems share the same ceilings and risers. We plan them together, build them in sequence and prove every line before it is covered.</p>
         </header>
         <div class="steps" data-steps>
-          <article class="step is-open" data-step tabindex="0" aria-label="Step 1, Survey and design">
+          <article class="step is-open" data-step>
             <img src="./assets/img/step-survey.webp" alt="A technician measuring a pipe route in an open ceiling corridor with a laser measure" width="610" height="756" loading="lazy">
             <span class="step__no" aria-hidden="true">01</span>
             <div class="step__text">
-              <h3>Survey and design</h3>
+              <h3><button class="step__btn" type="button" aria-expanded="true">Survey and design</button></h3>
               <p>We walk the site, read your drawings and propose a coordinated plumbing and fire layout before any pipe is ordered.</p>
             </div>
           </article>
-          <article class="step" data-step tabindex="0" aria-label="Step 2, Install and test">
+          <article class="step" data-step>
             <img src="./assets/img/step-install.webp" alt="Two installers lifting a section of red steel pipe onto a hanger in an open ceiling void" width="610" height="756" loading="lazy">
             <span class="step__no" aria-hidden="true">02</span>
             <div class="step__text">
-              <h3>Install and test</h3>
+              <h3><button class="step__btn" type="button" aria-expanded="false">Install and test</button></h3>
               <p>Crews install in sequence with the other trades, and every line is pressure-tested before it is covered.</p>
             </div>
           </article>
-          <article class="step" data-step tabindex="0" aria-label="Step 3, Commission and maintain">
+          <article class="step" data-step>
             <img src="./assets/img/step-commission.webp" alt="A technician writing gauge readings on a clipboard in front of two booster pumps" width="610" height="756" loading="lazy">
             <span class="step__no" aria-hidden="true">03</span>
             <div class="step__text">
-              <h3>Commission and maintain</h3>
+              <h3><button class="step__btn" type="button" aria-expanded="false">Commission and maintain</button></h3>
               <p>We commission the systems, hand over as-built drawings and test records, then keep them inspected under a service plan.</p>
             </div>
           </article>
@@ -193,25 +191,25 @@
             <h3>Sanitary plumbing systems</h3>
             <p>Water supply, drainage, vent and waste systems for residential, commercial and industrial buildings.</p>
             <div class="svc__img"><img src="./assets/img/svc-plumbing.webp" alt="A tidy vertical bundle of white drain stacks and copper risers in a concrete service shaft" width="605" height="398" loading="lazy" draggable="false"></div>
-            <button class="link-arrow" type="button" data-sheet="plumbing"><span>Learn more</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
+            <button class="link-arrow" type="button" data-sheet="plumbing"><span>See what is included</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
           </li>
           <li class="svc" data-svc>
             <h3>Fire sprinklers and standpipes</h3>
             <p>Wet and dry pipe sprinklers, standpipes and hose cabinets, pressure-tested before the ceiling closes.</p>
             <div class="svc__img"><img src="./assets/img/svc-sprinklers.webp" alt="Low-angle view of a red sprinkler main and evenly spaced sprinkler heads along a basement ceiling" width="605" height="398" loading="lazy" draggable="false"></div>
-            <button class="link-arrow" type="button" data-sheet="sprinklers"><span>Learn more</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
+            <button class="link-arrow" type="button" data-sheet="sprinklers"><span>See what is included</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
           </li>
           <li class="svc" data-svc>
             <h3>Fire alarm and detection</h3>
             <p>Detection, alarm panels and notification devices, commissioned and documented for inspection.</p>
             <div class="svc__img"><img src="./assets/img/svc-alarm.webp" alt="A technician holding a test pole up to a ceiling smoke detector in a corridor" width="605" height="398" loading="lazy" draggable="false"></div>
-            <button class="link-arrow" type="button" data-sheet="alarm"><span>Learn more</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
+            <button class="link-arrow" type="button" data-sheet="alarm"><span>See what is included</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
           </li>
           <li class="svc" data-svc>
             <h3>Pumps and water supply</h3>
             <p>Booster, fire and transfer pump rooms with tanks and controls, set up and kept running under service plans.</p>
             <div class="svc__img"><img src="./assets/img/svc-pumps.webp" alt="Twin stainless steel booster pumps and a copper manifold in a rooftop pump room" width="605" height="398" loading="lazy" draggable="false"></div>
-            <button class="link-arrow" type="button" data-sheet="pumps"><span>Learn more</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
+            <button class="link-arrow" type="button" data-sheet="pumps"><span>See what is included</span><i aria-hidden="true"><svg><use href="#i-arrow" /></svg><svg><use href="#i-arrow" /></svg></i></button>
           </li>
         </ul>
       </div>
