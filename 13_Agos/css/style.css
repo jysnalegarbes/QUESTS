@@ -504,8 +504,8 @@ a:hover > .more .arrow {
 }
 
 .prod__img--pipes { width: calc(258 * var(--u)); }
-.prod__img--valves { width: calc(294 * var(--u)); }
-.prod__img--fixtures { width: calc(165 * var(--u)); }
+.prod__img--valves { width: calc(272 * var(--u)); }
+.prod__img--fixtures { width: calc(212 * var(--u)); }
 .prod__img--fire { width: calc(222 * var(--u)); }
 
 .prod__card .more {
@@ -1331,8 +1331,8 @@ a:hover > .more .arrow {
   }
 
   .prod__img--pipes { width: 70%; }
-  .prod__img--valves { width: 80%; }
-  .prod__img--fixtures { width: 44%; }
+  .prod__img--valves { width: 74%; }
+  .prod__img--fixtures { width: 56%; }
   .prod__img--fire { width: 62%; }
 
   .products .center {
